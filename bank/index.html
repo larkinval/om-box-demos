@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Три барабана · Омега-Банк · Om Box</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="vblur" x="0" y="-0.1" width="1" height="1.2"><feGaussianBlur stdDeviation="0 14"/></filter></svg>
+<div class="om-stage" id="stage">
+  <div class="logo" id="brand"></div>
+  <h1 class="headline" id="headline"></h1>
+
+  <div class="play" id="play">
+    <div class="reel" id="reel0" data-reel="0"><div class="strip" id="strip0"></div></div>
+    <div class="btn go" id="btn0" data-reel="0"></div>
+    <div class="reel" id="reel1" data-reel="1"><div class="strip" id="strip1"></div></div>
+    <div class="btn go" id="btn1" data-reel="1"></div>
+    <div class="reel" id="reel2" data-reel="2"><div class="strip" id="strip2"></div></div>
+    <div class="btn go" id="btn2" data-reel="2"></div>
+    <div class="hint" id="hint" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-width="3.6"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></g><g stroke="#212124" stroke-width="1.1"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></g></svg></div>
+  </div>
+
+  <div class="card" id="card">
+    <div class="a">Ω</div><div class="nm" id="cardName"></div><div class="chip"></div><div class="num" id="cardNum"></div>
+    <div class="slots" id="slots"><div>1</div><div>2</div><div>3</div></div>
+  </div>
+  <div class="side" id="side"><p id="sideText"></p><div class="dock"><div class="qr" id="dockQr"></div><div id="dockText"></div></div></div>
+  <div class="pills" id="pills"></div>
+
+  <div class="coins" id="coins" aria-hidden="true"></div>
+  <div class="list" id="list"><h5 id="listTitle"></h5><div id="listRows"></div></div>
+  <section class="promo" id="promo" aria-live="polite"><b id="promoTitle"></b><span id="promoText"></span><div class="qr" id="finalQr"></div><small id="scanText"></small></section>
+  <div class="where" id="where"></div>
+  <div class="wsub" id="whereSub"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

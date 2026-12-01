@@ -1,0 +1,130 @@
+/* kit.css */
+/* Общий каркас демо Om Box: холст 2160 × 3840 в центре окна, защита киоска. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fff;
+  overscroll-behavior: none; touch-action: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+img { -webkit-user-drag: none; user-drag: none; }
+.om-stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 2160px; height: 3840px; margin: -1920px 0 0 -1080px;
+  transform-origin: 50% 50%; overflow: hidden; contain: strict;
+  touch-action: none;
+}
+/* Зона касания по ТТ: 400–2030 px. Класс для отладки раскладки: <body class="om-debug-zones"> */
+.om-debug-zones .om-stage::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 400px; height: 1630px;
+  outline: 6px dashed rgba(255, 0, 80, .5); pointer-events: none; z-index: 9999;
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* touch-action не наследуется: ставим на всё внутри сцены, иначе ведение пальцем уходит браузеру */
+.om-stage * { touch-action: none; }
+
+/* bank.css */
+/* «Три барабана» в стиле вымышленного «Омега-Банка». Холст 2160 × 3840, фон светлый: белое = чистое стекло.
+   Дизайн-код — из открытой дизайн-системы банка core-components (снято 18.11.2026): акцент #ef3124, вторичный #212124,
+   фоны #fff / #f2f3f5, скругления кнопок 12–16 px (здесь ×4 под 4K), мягкие тени. Заголовки у банка — Styrene UI
+   (платный), здесь близкий свободный Montserrat 700. */
+@font-face { font-family: "Mont"; font-weight: 500; font-display: block; src: url("fonts/montserrat-500.woff2") format("woff2"); }
+@font-face { font-family: "Mont"; font-weight: 600; font-display: block; src: url("fonts/montserrat-600.woff2") format("woff2"); }
+@font-face { font-family: "Mont"; font-weight: 700; font-display: block; src: url("fonts/montserrat-700.woff2") format("woff2"); }
+@font-face { font-family: "Golos Text"; font-weight: 400 900; font-display: block; src: url("fonts/golos-text.woff2") format("woff2"); }
+
+:root { --red: #ef3124; --red-press: #d72505; --ink: #212124; --n300: #e7e8eb; --n500: #c9cad1; --mute: #86868a; --gold: #f5b318; --head: "Mont", sans-serif; --text: "Golos Text", sans-serif; --ease-out: cubic-bezier(.19, 1, .22, 1); }
+.om-stage { background: #fff; color: var(--ink); font-family: var(--text); }
+
+.logo { position: absolute; left: 120px; top: 96px; z-index: 8; display: flex; align-items: center; gap: 0; font: 700 88px/1 var(--head); letter-spacing: -.02em; pointer-events: none; }
+.logo i { font-style: normal; color: var(--red); }
+.headline { position: absolute; left: 116px; top: 262px; margin: 0; z-index: 8; font: 700 132px/1.04 var(--head); letter-spacing: -.035em; pointer-events: none; }
+.headline em { font-style: normal; color: var(--red); }
+.headline.is-new { animation: rise .7s var(--ease-out) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(50px); } }
+
+/* ── три барабана ── */
+.play { position: absolute; left: 0; top: 0; width: 2160px; height: 2030px; z-index: 3; transition: opacity .35s ease, transform .6s var(--ease-out); }
+.reel { position: absolute; top: 650px; width: 580px; height: 880px; border-radius: 80px; background: #fff; box-shadow: inset 0 0 0 6px var(--n500), 0 30px 50px rgba(33, 33, 36, .1); overflow: hidden; transition: box-shadow .3s ease; }
+#reel0, #btn0 { left: 150px; } #reel1, #btn1 { left: 790px; } #reel2, #btn2 { left: 1430px; }
+.reel::before, .reel::after { content: ""; position: absolute; top: 50%; margin-top: -34px; border: 34px solid transparent; z-index: 4; pointer-events: none; }
+.reel::before { left: 0; border-left: 40px solid var(--red); border-right: 0; }
+.reel::after { right: 0; border-right: 40px solid var(--red); border-left: 0; }
+.strip { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.tile { position: absolute; left: 60px; top: 160px; width: 460px; height: 560px; border-radius: 88px; text-align: center; will-change: transform; transition: opacity .3s ease; }
+.tile img { display: block; height: 250px; margin: 44px auto 0; filter: drop-shadow(0 14px 16px rgba(33, 33, 36, .18)); }
+.tile i { display: block; margin-top: 18px; font: 600 52px/1.05 var(--text); font-style: normal; }
+.tile b { display: block; margin-top: 6px; font: 700 130px/1 var(--head); letter-spacing: -.04em; }
+/* размытие движения: один фильтр на ленту барабана и только по вертикали. Размытие на каждой плитке (81 слой)
+   роняло частоту кадров в разы */
+.reel.is-spin .strip { filter: url(#vblur); }
+.reel.is-stop { box-shadow: inset 0 0 0 10px var(--red), 0 30px 50px rgba(239, 49, 36, .22); }
+.reel.is-stop .tile.off { opacity: .2; }
+.reel.is-stop .tile.on { animation: land .5s var(--ease-out); }
+@keyframes land { 0% { filter: brightness(1.25); } }
+.btn { position: absolute; top: 1580px; width: 580px; height: 200px; border-radius: 60px; display: flex; align-items: center; justify-content: center; gap: 20px; font: 700 84px/1 var(--head); letter-spacing: -.02em; transition: transform .12s ease, background .25s ease, box-shadow .25s ease; white-space: nowrap; }
+.btn * { pointer-events: none; }
+.btn.go { background: var(--red); color: #fff; box-shadow: 0 16px 0 var(--red-press), 0 40px 50px rgba(239, 49, 36, .35); animation: breathe 1.6s ease-in-out infinite; }
+#btn1.go { animation-delay: .25s; } #btn2.go { animation-delay: .5s; }
+@keyframes breathe { 50% { transform: translateY(-10px); } }
+.btn.is-press { transform: translateY(12px) !important; box-shadow: 0 4px 0 var(--red-press), 0 16px 24px rgba(239, 49, 36, .3); animation: none; }
+.btn.done { background: var(--ink); color: #fff; font-size: 56px; box-shadow: none; animation: none; }
+.btn.done svg { width: 60px; height: 60px; flex: none; }
+.hint { position: absolute; left: 340px; top: 1700px; width: 280px; height: 280px; z-index: 9; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+.hint.is-on { opacity: 1; animation: tap 1.4s ease-in-out infinite; }
+@keyframes tap { 0%, 100% { transform: translateY(30px); } 45%, 60% { transform: translateY(-10px) scale(.96); } }
+.hint svg { display: block; width: 100%; height: 100%; }
+.hint i { position: absolute; left: 28px; top: -36px; width: 140px; height: 140px; border: 10px solid #fff; border-radius: 50%; box-shadow: 0 0 0 6px var(--ink), inset 0 0 0 6px var(--ink); }
+
+/* ── карта внизу: цель и продукт ── */
+.card { position: absolute; left: 130px; top: 2310px; z-index: 6; width: 1120px; height: 706px; border-radius: 70px; background: linear-gradient(135deg, #ff4a37 0%, var(--red) 45%, #c41e0c 100%); color: #fff; box-shadow: 0 60px 90px rgba(196, 30, 12, .35), inset 0 3px 0 rgba(255, 255, 255, .35); padding: 64px 70px; pointer-events: none; transform: rotate(-6deg); transition: transform 1.1s var(--ease-out); }
+.card .a { font: 700 104px/104px var(--head); }
+.card .nm { position: absolute; right: 70px; top: 78px; font: 600 54px/1 var(--head); letter-spacing: -.01em; }
+.card .chip { position: absolute; left: 70px; top: 250px; width: 150px; height: 112px; border-radius: 22px; background: linear-gradient(135deg, #ffe9a8, #e2b04a); box-shadow: inset 0 0 0 4px rgba(120, 80, 0, .25); }
+.card .num { position: absolute; left: 260px; top: 278px; font: 600 62px/1 var(--head); letter-spacing: .14em; opacity: .9; }
+.card .slots { position: absolute; left: 70px; right: 70px; bottom: 64px; display: flex; gap: 26px; }
+.card .slots div { flex: 1; height: 150px; border-radius: 44px; border: 5px dashed rgba(255, 255, 255, .7); display: flex; align-items: center; justify-content: center; gap: 14px; font: 700 66px/1 var(--head); letter-spacing: -.03em; }
+.card .slots div.on { border: 0; background: #fff; color: var(--ink); box-shadow: 0 12px 20px rgba(0, 0, 0, .18); animation: stamp .5s var(--ease-out) both; }
+@keyframes stamp { 0% { transform: scale(1.7); opacity: 0; } 60% { transform: scale(.94); opacity: 1; } }
+.card .slots img { height: 104px; }
+.is-reward .card { transform: translate(390px, -1300px) rotate(-5deg) scale(1.45); }
+.is-reward .card .slots div.on { animation: stamp2 .5s var(--ease-out) both; }
+.is-reward .card .slots div.on:nth-child(1) { animation-delay: .7s; } .is-reward .card .slots div.on:nth-child(2) { animation-delay: .95s; } .is-reward .card .slots div.on:nth-child(3) { animation-delay: 1.2s; }
+@keyframes stamp2 { 0% { transform: scale(1); } 40% { transform: scale(1.28) rotate(-4deg); } 100% { transform: none; } }
+.is-final .card { transform: translate(-120px, -1510px) rotate(-7deg) scale(.68); }
+.side { position: absolute; left: 1330px; top: 2330px; width: 710px; z-index: 3; pointer-events: none; transition: opacity .4s ease; }
+.side p { margin: 0 0 40px; font: 600 62px/1.15 var(--head); letter-spacing: -.02em; }
+.qr { background: #fff; overflow: hidden; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.side .dock { display: flex; align-items: center; gap: 36px; font: 500 44px/1.2 var(--text); }
+.side .qr { width: 330px; height: 330px; border-radius: 48px; box-shadow: inset 0 0 0 6px var(--ink); padding: 26px; flex: none; }
+.pills { position: absolute; left: 120px; top: 3220px; z-index: 3; display: flex; gap: 26px; pointer-events: none; transition: opacity .4s ease; }
+.pills span { padding: 30px 46px 34px; border-radius: 60px; background: var(--ink); color: #fff; font: 600 50px/1 var(--text); white-space: nowrap; }
+.pills span:first-child { background: var(--red); }
+
+/* ── награда: карта в центр, монеты ── */
+.is-reward .play { opacity: 0; transform: translateY(-80px); pointer-events: none; }
+.is-reward .side, .is-reward .pills { opacity: 0; }
+.coins { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 5; pointer-events: none; }
+.coin { position: absolute; left: 0; top: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe680, var(--gold) 55%, #c98b00); box-shadow: inset 0 0 0 8px rgba(255, 255, 255, .35), 0 16px 20px rgba(120, 80, 0, .25); display: grid; place-items: center; color: #8a5a00; font-family: var(--head); font-weight: 700; animation: coin var(--d) cubic-bezier(.3, 0, .7, 1) var(--w) both; }
+@keyframes coin { 0% { transform: translate(var(--x), -300px) rotate(0deg); opacity: 1; } 85% { opacity: 1; } 100% { transform: translate(calc(var(--x) + var(--dx)), 3000px) rotate(var(--r)); opacity: 0; } }
+
+/* ── оффер ── */
+.list { position: absolute; left: 1010px; top: 700px; width: 1030px; z-index: 5; pointer-events: none; opacity: 0; transform: translateX(80px); transition: opacity .5s ease .3s, transform .9s var(--ease-out) .3s; }
+.list h5 { margin: 0 0 30px; font: 700 84px/1 var(--head); letter-spacing: -.03em; }
+.list .rw { display: flex; align-items: center; gap: 36px; padding: 26px 0; border-top: 4px solid var(--n300); }
+.list u { width: 190px; height: 190px; border-radius: 52px; display: grid; place-items: center; text-decoration: none; flex: none; }
+.list u img { height: 140px; }
+.list span { flex: 1; font: 500 60px/1.1 var(--text); }
+.list b { font: 700 110px/1 var(--head); letter-spacing: -.04em; }
+.promo { position: absolute; left: 120px; right: 120px; top: 1900px; height: 1000px; z-index: 5; border-radius: 110px; background: var(--red); color: #fff; padding: 96px 100px; box-shadow: 0 50px 80px rgba(239, 49, 36, .3); pointer-events: none; opacity: 0; transform: translateY(120px) scale(.96); transition: opacity .5s ease .5s, transform .9s var(--ease-out) .5s; }
+.promo b { display: block; font: 700 132px/1.02 var(--head); letter-spacing: -.035em; max-width: 1000px; }
+.promo span { display: block; margin-top: 44px; font: 500 58px/1.25 var(--text); max-width: 900px; }
+.promo .qr { position: absolute; right: 100px; top: 100px; width: 600px; height: 600px; border-radius: 72px; padding: 44px; }
+.promo small { position: absolute; right: 80px; top: 740px; width: 640px; text-align: center; font: 600 50px/1.2 var(--text); }
+.where { position: absolute; left: 120px; top: 3060px; z-index: 6; font: 700 128px/1 var(--head); letter-spacing: -.035em; white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(40px); transition: opacity .6s ease 1s, transform .9s var(--ease-out) 1s; }
+.where em { font-style: normal; color: var(--red); }
+.wsub { position: absolute; left: 120px; top: 3230px; z-index: 6; font: 400 54px/1.3 var(--text); color: var(--mute); pointer-events: none; opacity: 0; transition: opacity .6s ease 1.2s; }
+.is-final .list, .is-final .promo, .is-final .where { opacity: 1; transform: none; }
+.is-final .wsub { opacity: 1; }

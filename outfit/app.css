@@ -1,0 +1,171 @@
+/* kit.css */
+/* Общий каркас демо Om Box: холст 2160 × 3840 в центре окна, защита киоска. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fff;
+  overscroll-behavior: none; touch-action: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+img { -webkit-user-drag: none; user-drag: none; }
+.om-stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 2160px; height: 3840px; margin: -1920px 0 0 -1080px;
+  transform-origin: 50% 50%; overflow: hidden; contain: strict;
+  touch-action: none;
+}
+/* Зона касания по ТТ: 400–2030 px. Класс для отладки раскладки: <body class="om-debug-zones"> */
+.om-debug-zones .om-stage::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 400px; height: 1630px;
+  outline: 6px dashed rgba(255, 0, 80, .5); pointer-events: none; z-index: 9999;
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* touch-action не наследуется: ставим на всё внутри сцены, иначе ведение пальцем уходит браузеру */
+.om-stage * { touch-action: none; }
+
+/* outfit.css */
+/* «Собери образ» в стиле вымышленной сети ZARYA. Холст 2160 × 3840.
+   Дизайн-код (снят 18.11.2026): тонкий гротеск капсом (на сайте платный Circe, здесь близкий свободный Montserrat),
+   цвет #232323, серый #817f7f, бордовый #631126, прямые углы, тонкие линии, метки в квадратных скобках.
+   Экран прозрачный: белое = чистое стекло. */
+@font-face { font-family: "Mont"; font-weight: 300; font-display: block; src: url("fonts/montserrat-300.woff2") format("woff2"); }
+@font-face { font-family: "Mont"; font-weight: 400; font-display: block; src: url("fonts/montserrat-400.woff2") format("woff2"); }
+@font-face { font-family: "Mont"; font-weight: 500; font-display: block; src: url("fonts/montserrat-500.woff2") format("woff2"); }
+@font-face { font-family: "Mont"; font-weight: 600; font-display: block; src: url("fonts/montserrat-600.woff2") format("woff2"); }
+
+:root { --ink: #232323; --mute: #817f7f; --wine: #631126; --paper: #e8e5df; --text: "Mont", sans-serif; --ease-out: cubic-bezier(.19, 1, .22, 1); }
+.om-stage { background: #fff; color: var(--ink); font-family: var(--text); text-transform: uppercase; }
+
+.logo { position: absolute; left: 120px; top: 112px; z-index: 6; font: 400 92px/78px var(--text); letter-spacing: .1em; white-space: nowrap; pointer-events: none; }
+.headline { position: absolute; left: 112px; top: 232px; margin: 0; z-index: 6; font: 300 170px/1 var(--text); letter-spacing: .02em; white-space: nowrap; pointer-events: none; }
+.headline.is-new { animation: rise .7s var(--ease-out) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(40px); } }
+
+/* ── три полосы: вещь целиком внутри своей полосы, линий не касается ── */
+.play { position: absolute; left: 0; top: 0; width: 2160px; height: 2030px; z-index: 2; transition: opacity .35s ease; }
+.hair { position: absolute; left: 0; width: 2160px; height: 3px; background: var(--ink); pointer-events: none; }
+.belt { position: absolute; left: 0; width: 2160px; overflow: hidden; }
+.belt.b-top { top: 429px; height: 477px; }
+.belt.b-bottom { top: 909px; height: 517px; }
+.belt.b-shoes { top: 1429px; height: 401px; }
+.it { position: absolute; left: 50%; top: 30px; bottom: 30px; width: 620px; margin-left: -310px; will-change: transform, opacity; pointer-events: none; }
+.it img { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 14px 16px rgba(35, 35, 35, .16)); }
+.belt.is-spin .it img { filter: blur(18px); }
+.tag { position: absolute; left: 120px; z-index: 5; font: 500 44px/1 var(--text); letter-spacing: .12em; pointer-events: none; }
+.tag small { display: block; margin-top: 18px; font: 400 38px/1 var(--text); letter-spacing: .1em; color: var(--mute); }
+.cap { position: absolute; right: 120px; z-index: 5; text-align: right; pointer-events: none; transition: opacity .2s ease; }
+.cap.is-moving { opacity: .15; }
+.cap b { display: block; font: 500 46px/1.15 var(--text); letter-spacing: .06em; }
+.cap span { display: block; margin-top: 14px; font: 300 84px/1 var(--text); letter-spacing: .01em; }
+
+/* подсказка жеста: тонкий контур руки и кольцо под пальцем */
+.hand { position: absolute; left: 1010px; top: 690px; width: 300px; height: 300px; z-index: 8; pointer-events: none; opacity: 0; transition: opacity .4s ease; }
+.hand.is-on { opacity: 1; animation: swipe 2.4s ease-in-out infinite; }
+.hand svg { display: block; width: 100%; height: 100%; }
+.hand i { position: absolute; left: 34px; top: -30px; width: 130px; height: 130px; border: 4px solid var(--ink); border-radius: 50%; }
+@keyframes swipe { 0%, 12% { transform: translateX(160px); opacity: 1; } 70% { transform: translateX(-420px); opacity: 1; } 86%, 100% { transform: translateX(-420px); opacity: 0; } }
+
+/* ── одна чёрная строка: случайный образ · сумма · забрать ── */
+.bar { position: absolute; left: 0; top: 1830px; width: 2160px; height: 200px; background: var(--ink); color: #fff; z-index: 6; display: flex; align-items: stretch; }
+.bar * { pointer-events: none; }
+.bar .mix, .bar .go { pointer-events: auto; transition: background .15s ease; }
+.bar .mix { width: 300px; flex: none; display: grid; place-items: center; border-right: 3px solid rgba(255, 255, 255, .35); }
+.bar .mix svg { width: 96px; height: 96px; transition: transform .6s var(--ease-out); }
+.bar .mix.is-press svg { transform: rotate(180deg); }
+.bar .is-press { background: #3a3a3a; }
+.bar .go { flex: 1; display: flex; align-items: stretch; justify-content: space-between; }
+.bar .sum { padding: 0 0 0 70px; display: flex; flex-direction: column; justify-content: center; }
+.bar .sum i { font: 400 38px/1 var(--text); font-style: normal; letter-spacing: .12em; color: #c9c7c2; white-space: nowrap; }
+.bar .sum i u { text-decoration: none; background: #fff; color: var(--wine); padding: 4px 16px 6px; font-weight: 600; display: inline-block; animation: pop .5s var(--ease-out) both; }
+@keyframes pop { from { transform: scale(.6); opacity: 0; } }
+.bar .sum b { margin-top: 12px; font: 300 92px/1 var(--text); white-space: nowrap; }
+/* «Забрать» — отдельный блок, который время от времени переворачивается: белый фон, чёрный текст. Видно, что это кнопка */
+.bar .take { padding: 0 90px 0 80px; display: flex; align-items: center; gap: 36px; font: 600 64px/1 var(--text); letter-spacing: .1em; border-left: 3px solid rgba(255, 255, 255, .35); animation: invert 2.6s ease-in-out infinite; }
+@keyframes invert {
+  0%, 52%, 100% { background: var(--ink); color: #fff; }
+  58%, 70% { background: #fff; color: var(--ink); }
+  76%, 82% { background: var(--ink); color: #fff; }
+  88%, 96% { background: #fff; color: var(--ink); }
+}
+.bar .go.is-press .take { animation: none; background: #fff; color: var(--ink); }
+.bar .take svg { width: 110px; height: 60px; animation: nudge 1.6s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateX(18px); } }
+.bar em { position: absolute; left: 0; bottom: 0; height: 12px; width: 100%; background: #fff; opacity: .7; transform-origin: 0 50%; transform: scaleX(0); }
+.bar em.is-run { animation: line linear both; }
+@keyframes line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* ── низ: лукбук — четыре образа стилиста на моделях ── */
+.book { position: absolute; left: 120px; right: 120px; top: 2150px; z-index: 1; pointer-events: none; transition: opacity .4s ease; }
+.book h4 { margin: 0; display: flex; justify-content: space-between; align-items: baseline; font: 500 50px/1 var(--text); letter-spacing: .12em; }
+.book h4 b { font: 300 110px/1 var(--text); letter-spacing: 0; min-height: 110px; }
+.book h4 b.is-bump { animation: bump .5s var(--ease-out); }
+@keyframes bump { 40% { transform: scale(1.25); } }
+.book p { margin: 20px 0 0; font: 400 42px/1.3 var(--text); letter-spacing: .04em; color: var(--mute); text-transform: none; }
+.looks { display: flex; gap: 40px; margin-top: 50px; }
+.lk { position: relative; width: 450px; height: 800px; overflow: hidden; background: #fff; outline: 3px solid #c8c6c1; outline-offset: -3px; transition: outline-color .4s ease; }
+.lk img { position: absolute; left: 0; top: 84px; display: block; width: 100%; height: calc(100% - 96px); object-fit: contain; filter: grayscale(1) contrast(.85); opacity: .38; transition: filter .7s ease, opacity .7s ease; }
+.lk i { position: absolute; left: 0; top: 0; padding: 22px 22px 0; font: 500 34px/1 var(--text); font-style: normal; letter-spacing: .1em; color: var(--mute); z-index: 3; }
+.lk u { position: absolute; right: 0; top: 0; padding: 14px 16px 16px; background: var(--wine); color: #fff; text-decoration: none; font: 600 34px/1 var(--text); letter-spacing: .06em; z-index: 3; transform: translateY(-110%); transition: transform .5s var(--ease-out) .2s; }
+.lk.is-on { outline: 5px solid var(--ink); outline-offset: -5px; }
+.lk.is-on img { filter: none; opacity: 1; }
+.lk.is-on i { color: var(--ink); }
+.lk.is-on u { transform: none; }
+.strip { position: absolute; left: 0; top: 3300px; width: 2160px; height: 120px; background: var(--ink); color: #fff; overflow: hidden; z-index: 1; pointer-events: none; transition: opacity .4s ease; }
+.strip div { position: absolute; left: 0; top: 0; height: 120px; display: flex; align-items: center; white-space: pre; font: 400 44px/1 var(--text); letter-spacing: .14em; animation: run 26s linear infinite; }
+@keyframes run { to { transform: translateX(-50%); } }
+.dock { position: absolute; left: 120px; top: 3480px; z-index: 3; display: flex; align-items: center; gap: 40px; font: 400 42px/1.3 var(--text); letter-spacing: .08em; pointer-events: none; transition: opacity .4s ease; }
+.qr { background: #fff; overflow: hidden; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.dock .qr { width: 280px; height: 280px; border: 3px solid var(--ink); padding: 10px; flex: none; }
+
+/* ── награда: кадр фотосъёмки ── */
+.is-reward .play { opacity: 0; pointer-events: none; transition-duration: .22s; }
+.is-reward .book, .is-reward .strip, .is-reward .dock { opacity: 0; }
+.frame { position: absolute; left: 470px; top: 450px; width: 1220px; height: 1660px; z-index: 6; pointer-events: none; transition: opacity .3s ease; }
+/* уголки рамки влетают с четырёх сторон */
+.frame i { position: absolute; width: 150px; height: 150px; border: 0 solid var(--ink); opacity: 0; transition: transform .9s var(--ease-out), opacity .3s ease; }
+.frame i:nth-child(1) { left: 0; top: 0; border-width: 8px 0 0 8px; transform: translate(-700px, -500px); transition-delay: .45s; }
+.frame i:nth-child(2) { right: 0; top: 0; border-width: 8px 8px 0 0; transform: translate(700px, -500px); transition-delay: .53s; }
+.frame i:nth-child(3) { left: 0; bottom: 0; border-width: 0 0 8px 8px; transform: translate(-700px, 500px); transition-delay: .61s; }
+.frame i:nth-child(4) { right: 0; bottom: 0; border-width: 0 8px 8px 0; transform: translate(700px, 500px); transition-delay: .69s; }
+.is-reward .frame i { opacity: 1; transform: none; }
+.is-final .frame { opacity: 0; }
+/* собранный образ: три вещи одна под другой, не перекрываются */
+.look { position: absolute; left: 1080px; top: 480px; width: 0; height: 0; z-index: 5; pointer-events: none; opacity: 0; transform-origin: 0 0; transform: scale(1.12); transition: opacity .12s ease, transform 1s var(--ease-out); }
+.look img { position: absolute; left: 0; display: block; transform: translateX(-50%); filter: drop-shadow(0 16px 18px rgba(35, 35, 35, .16)); }
+.is-reward .look { opacity: 1; }
+.is-final .look { transform: translate(-550px, 160px) scale(1.08); }
+/* подпись влетает слева, цена — справа */
+.shot { position: absolute; left: 0; right: 0; top: 2190px; z-index: 6; text-align: center; font: 500 56px/1 var(--text); letter-spacing: .2em; pointer-events: none; }
+.shot span, .shot b { display: block; opacity: 0; transition: transform .9s var(--ease-out), opacity .4s ease; }
+.shot span { transform: translateX(-900px); transition-delay: .8s; }
+.shot b { margin-top: 30px; font: 300 150px/1 var(--text); letter-spacing: .02em; transform: translateX(900px); transition-delay: .95s; }
+.is-reward .shot span, .is-reward .shot b { opacity: 1; transform: none; }
+.is-final .shot { opacity: 0; transition: opacity .3s ease; }
+
+/* ── оффер: чек выезжает из принтера ── */
+.slot { position: absolute; left: 990px; top: 560px; width: 1090px; height: 44px; background: var(--ink); z-index: 8; pointer-events: none; opacity: 0; transition: opacity .3s ease; }
+.is-final .slot { opacity: 1; }
+.printer { position: absolute; left: 1030px; top: 582px; width: 1010px; height: 2100px; overflow: hidden; z-index: 7; pointer-events: none; }
+.bill { background: var(--paper); padding: 90px 70px 80px; transform: translateY(-101%);
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 26px), 97.5% 100%, 95% calc(100% - 26px), 92.5% 100%, 90% calc(100% - 26px), 87.5% 100%, 85% calc(100% - 26px), 82.5% 100%, 80% calc(100% - 26px), 77.5% 100%, 75% calc(100% - 26px), 72.5% 100%, 70% calc(100% - 26px), 67.5% 100%, 65% calc(100% - 26px), 62.5% 100%, 60% calc(100% - 26px), 57.5% 100%, 55% calc(100% - 26px), 52.5% 100%, 50% calc(100% - 26px), 47.5% 100%, 45% calc(100% - 26px), 42.5% 100%, 40% calc(100% - 26px), 37.5% 100%, 35% calc(100% - 26px), 32.5% 100%, 30% calc(100% - 26px), 27.5% 100%, 25% calc(100% - 26px), 22.5% 100%, 20% calc(100% - 26px), 17.5% 100%, 15% calc(100% - 26px), 12.5% 100%, 10% calc(100% - 26px), 7.5% 100%, 5% calc(100% - 26px), 2.5% 100%, 0 calc(100% - 26px)); }
+.is-final .bill { animation: print 1.9s steps(22, end) .35s both; }
+@keyframes print { from { transform: translateY(-101%); } to { transform: none; } }
+.bill .lg { height: 58px; margin: 0 auto 26px; text-align: center; font: 400 64px/58px var(--text); letter-spacing: .1em; text-indent: .1em; }
+.bill h5 { margin: 0 0 40px; text-align: center; font: 500 42px/1 var(--text); letter-spacing: .16em; }
+.bill p { margin: 0; padding: 24px 0; display: flex; justify-content: space-between; align-items: baseline; gap: 20px; border-top: 3px dashed #a9a6a0; font: 400 44px/1.2 var(--text); letter-spacing: .05em; }
+.bill p span + span { font: 400 50px/1 var(--text); white-space: nowrap; letter-spacing: 0; }
+.bill .sum { color: var(--mute); }
+.bill .sum span + span { text-decoration: line-through; }
+.bill .dsc { color: var(--wine); font-weight: 600; }
+.bill .dsc span + span { font-weight: 600; }
+.bill .tot { border-top: 6px solid var(--ink); display: block; font-weight: 500; }
+.bill .tot b { display: block; margin-top: 14px; font: 300 170px/1 var(--text); text-align: right; white-space: nowrap; }
+.bill .qr { width: 560px; height: 560px; margin: 50px auto 0; padding: 16px; }
+.bill .scan { margin-top: 34px; text-align: center; font: 500 40px/1.35 var(--text); letter-spacing: .08em; }
+.where { position: absolute; left: 120px; top: 2720px; z-index: 3; display: flex; align-items: center; gap: 50px; font: 300 150px/1 var(--text); white-space: nowrap; pointer-events: none; opacity: 0; transform: translateY(40px); transition: opacity .6s ease 1.6s, transform .9s var(--ease-out) 1.6s; }
+.where i { font-style: normal; font-weight: 400; font-size: 132px; letter-spacing: .1em; flex: none; }
+.wsub { position: absolute; left: 120px; top: 2890px; z-index: 3; font: 400 46px/1.3 var(--text); letter-spacing: .06em; color: var(--mute); pointer-events: none; opacity: 0; transition: opacity .6s ease 1.8s; }
+.is-final .where { opacity: 1; transform: none; }
+.is-final .wsub { opacity: 1; }

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Помада на стекле · ЛЭПАРФЮМ · Om Box</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="om-stage" id="stage">
+  <div class="logo">ЛЭПАРФЮМ</div>
+  <h1 class="headline" id="headline"></h1>
+
+  <div class="guide" id="guide" aria-hidden="true">
+    <svg viewBox="0 0 540 480"><path id="guidePath" d="M270 452 C 120 350 22 262 22 150 C 22 72 82 22 150 22 C 204 22 248 52 270 100 C 292 52 336 22 390 22 C 458 22 518 72 518 150 C 518 262 420 350 270 452 Z"/></svg>
+    <div class="tracer" id="tracer">
+      <span class="pulse"></span>
+      <svg class="hand" viewBox="0 0 124 164">
+        <defs><g id="hd"><rect x="44" y="6" width="28" height="92" rx="14"/><rect x="70" y="58" width="25" height="46" rx="12.5"/><rect x="92" y="68" width="22" height="40" rx="11"/><rect x="12" y="80" width="26" height="54" rx="13" transform="rotate(-28 25 107)"/><rect x="30" y="74" width="84" height="80" rx="26"/></g></defs>
+        <use href="#hd" fill="none" stroke="#000" stroke-width="12" stroke-linejoin="round"/><use href="#hd" fill="#fff"/>
+        <path d="M71 62v30M93 72v22" stroke="#000" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="ink" id="ink"></div>
+  <img class="pen" id="pen" alt="">
+
+  <div class="rack" id="rack"></div>
+  <div class="shelf" id="shelf"></div>
+  <div class="labels" id="labels"></div>
+  <div class="btns" id="btns">
+    <div class="btn btn-ghost is-off" id="btnErase" data-act="erase"></div>
+    <div class="btn btn-main" id="btnChoose" data-act="choose"><u></u><span id="btnChooseText"></span><i id="btnBar"></i></div>
+  </div>
+
+  <div class="palette" id="palette">
+    <h4><span id="paletteLabel"></span> <small id="paletteSub"></small></h4>
+    <canvas id="swatchCanvas" width="1920" height="320"></canvas>
+    <div class="cards" id="cards"></div>
+  </div>
+  <div class="promise" id="promise"><b id="promisePct"></b><span id="promiseText"></span></div>
+  <div class="dock" id="dock"><div class="qr" id="dockQr"></div><span id="dockText"></span></div>
+
+  <div class="stars" id="stars" aria-hidden="true"></div>
+  <div class="swatch" id="card"><canvas id="cardCanvas" width="1252" height="1252"></canvas><p><span id="cardLabel"></span><small id="cardShade"></small></p></div>
+  <img class="hero-lip" id="heroLip" alt="">
+  <section class="offer" id="offer" aria-live="polite">
+    <div class="br" id="offerBrand"></div>
+    <div class="nm" id="offerName"></div>
+    <div class="pr"><b id="offerPrice"></b><s id="offerOld"></s><i id="offerPct"></i></div>
+    <div class="tm" id="offerTerms"></div>
+    <div class="qr" id="finalQr"></div>
+    <div class="scan" id="offerScan"></div>
+  </section>
+  <div class="where" id="where"><b><i>ЛЭПАРФЮМ</i><span id="whereLine"></span></b><span id="whereSub"></span></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

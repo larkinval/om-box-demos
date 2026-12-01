@@ -1,0 +1,162 @@
+/* kit.css */
+/* Общий каркас демо Om Box: холст 2160 × 3840 в центре окна, защита киоска. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fff;
+  overscroll-behavior: none; touch-action: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+img { -webkit-user-drag: none; user-drag: none; }
+.om-stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 2160px; height: 3840px; margin: -1920px 0 0 -1080px;
+  transform-origin: 50% 50%; overflow: hidden; contain: strict;
+  touch-action: none;
+}
+/* Зона касания по ТТ: 400–2030 px. Класс для отладки раскладки: <body class="om-debug-zones"> */
+.om-debug-zones .om-stage::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 400px; height: 1630px;
+  outline: 6px dashed rgba(255, 0, 80, .5); pointer-events: none; z-index: 9999;
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* touch-action не наследуется: ставим на всё внутри сцены, иначе ведение пальцем уходит браузеру */
+.om-stage * { touch-action: none; }
+
+/* estate.css */
+/* «Лифт по этажам» — оформление в стиле вымышленного застройщика «Аэроплан» (снято 24.11.2026): синий #007bfb, текст #282d3c,
+   серый #8c94a8, карточки #f4f6fb, светло-синий #daecff, тёмно-синий #183059; скругления 24 px (на холсте ×4), пилюли.
+   Шрифт сайта CoFo Sans платный — здесь Montserrat 500/600. Фон белый: на боксе белое = прозрачное стекло. */
+@font-face { font-family: "Montserrat"; font-weight: 500; src: url("fonts/montserrat-500.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 600; src: url("fonts/montserrat-600.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 700; src: url("fonts/montserrat-700.woff2") format("woff2"); }
+@font-face { font-family: "Golos Text"; font-weight: 400 900; src: url("fonts/golos-text.woff2") format("woff2"); }
+:root { --blue: #007bfb; --ink: #282d3c; --grey: #8c94a8; --card: #f4f6fb; --sky: #daecff; --navy: #183059; --line: #e2e4ea; --head: "Montserrat", sans-serif; --ui: "Golos Text", sans-serif; }
+
+.om-stage { background: #fff; color: var(--ink); font-family: var(--head); }
+.om-stage > * { position: absolute; }
+.logo { left: 116px; top: 84px; z-index: 8; font: 700 124px/1 var(--head); letter-spacing: -.035em; color: var(--blue); white-space: nowrap; }
+.headline { left: 116px; top: 262px; margin: 0; z-index: 8; font: 600 124px/1.04 var(--head); letter-spacing: -.035em; white-space: nowrap; }
+.headline em { font-style: normal; color: var(--blue); }
+.headline.is-new { animation: head-in .5s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes head-in { from { opacity: 0; transform: translateY(40px); } }
+
+/* ── дом: колонка слева, сцена едет за кабиной ── */
+.house { left: 60px; top: 560px; width: 1000px; height: 3280px; overflow: hidden; z-index: 3; transform-origin: 50% 40%; transition: opacity .55s ease, transform .7s cubic-bezier(.5, 0, .3, 1); }
+.house::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 120px; background: linear-gradient(#fff, rgba(255, 255, 255, 0)); z-index: 3; }
+.tower { position: absolute; left: 50px; top: 0; will-change: transform; }
+.tower svg, .tw svg { display: block; }
+.w { transition: fill .25s ease; }
+.w.on { fill: #ffd98a; }
+.w.me { fill: var(--blue); }
+.num { font-family: "Montserrat", sans-serif; font-weight: 500; font-size: 40px; fill: #b3bccd; }
+.num.cur { font-weight: 700; font-size: 54px; fill: var(--blue); }
+.cab { position: absolute; left: 428px; top: 0; width: 144px; height: 208px; border-radius: 44px; background: var(--blue); z-index: 2; will-change: transform; box-shadow: 0 16px 30px rgba(0, 123, 251, .35), 0 0 0 0 rgba(0, 123, 251, .18); transition: box-shadow .2s ease; }
+.cab svg { display: block; width: 100%; height: 100%; }
+.cab.is-grab { box-shadow: 0 16px 30px rgba(0, 123, 251, .35), 0 0 0 38px rgba(0, 123, 251, .18); }
+.cab.is-stop { animation: cab-stop .45s ease; }
+@keyframes cab-stop { 30% { box-shadow: 0 16px 30px rgba(0, 123, 251, .35), 0 0 0 60px rgba(0, 123, 251, .22); } }
+
+/* рука-подсказка: берёт кабину и показывает «вверх-вниз» */
+.hint { left: 470px; top: 0; width: 400px; height: 300px; z-index: 9; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.hint.is-on { opacity: 1; }
+.hint .hand { position: absolute; left: 0; top: 0; width: 250px; height: 250px; }
+.hint .arrows { position: absolute; left: 270px; top: -210px; width: 120px; }
+.hint svg { display: block; width: 100%; height: 100%; }
+.hint.is-on .hand { animation: hint-ride 2.2s ease-in-out infinite; }
+@keyframes hint-ride { 0%, 100% { transform: translateY(0); } 30% { transform: translateY(-170px); } 70% { transform: translateY(150px); } }
+
+/* ── правая колонка: этаж, цена, планировки, кнопка ── */
+.ride { transition: opacity .45s ease, transform .45s ease; }
+.floor { left: 1110px; top: 590px; z-index: 5; display: flex; align-items: flex-end; gap: 30px; }
+.floor b { font: 600 330px/.8 var(--head); letter-spacing: -.05em; color: var(--blue); min-width: 200px; }
+.floor b.is-tick { animation: tick .22s ease; }
+@keyframes tick { 0% { transform: translateY(26px); opacity: .5; } }
+.floor span { font: 600 92px/1 var(--head); letter-spacing: -.03em; padding-bottom: 6px; }
+.floor small { display: block; font: 500 50px/1 var(--ui); color: var(--grey); margin-bottom: 18px; letter-spacing: 0; }
+.price { left: 1110px; top: 920px; z-index: 5; font: 600 112px/1 var(--head); letter-spacing: -.04em; white-space: nowrap; }
+.per { left: 1110px; top: 1050px; z-index: 5; font: 500 52px/1 var(--ui); color: var(--grey); white-space: nowrap; }
+.per b { color: var(--ink); font-weight: 600; }
+.plans { left: 1110px; top: 1170px; z-index: 5; display: flex; gap: 34px; }
+.plan { width: 294px; height: 500px; border-radius: 72px; background: var(--card); padding: 30px 0 0; text-align: center; box-shadow: inset 0 0 0 8px transparent; transition: background .2s ease, box-shadow .2s ease, transform .15s ease; }
+.plan * { pointer-events: none; }
+.plan svg { display: block; width: 210px; height: 210px; margin: 0 auto; }
+.plan i { display: block; margin-top: 30px; font: 600 56px/1 var(--head); font-style: normal; letter-spacing: -.03em; }
+.plan u { display: block; margin-top: 16px; font: 500 46px/1 var(--ui); color: var(--grey); text-decoration: none; }
+.plan.on { background: var(--sky); box-shadow: inset 0 0 0 8px var(--blue); }
+.plan.on u { color: var(--blue); }
+.plan.is-press { transform: scale(.95); }
+.go { left: 1110px; top: 1750px; width: 950px; height: 220px; border-radius: 110px; background: var(--card); color: var(--blue); font: 600 76px/220px var(--head); letter-spacing: -.03em; text-align: center; z-index: 6; transition: background .3s ease, color .3s ease, box-shadow .3s ease, transform .15s ease; }
+.go.is-hot { background: var(--blue); color: #fff; box-shadow: 0 30px 50px rgba(0, 123, 251, .32); animation: go-pulse 1.8s ease-in-out infinite; }
+@keyframes go-pulse { 50% { transform: scale(1.03); } }
+.go.is-press { transform: scale(.95); animation: none; }
+
+/* ── низ: окно в рост человека ── */
+.win { left: 1110px; top: 2150px; width: 950px; height: 1425px; border-radius: 96px; overflow: hidden; z-index: 4; background: var(--card); box-shadow: 0 40px 70px rgba(24, 48, 89, .22); }
+.win img { position: absolute; left: 0; top: 0; display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; will-change: transform, opacity; }
+.win::after { content: ""; position: absolute; inset: 0; border-radius: 96px; box-shadow: inset 0 0 0 22px #fff, inset 0 0 0 26px var(--line); z-index: 2; }
+.win s { position: absolute; left: 0; right: 0; top: 36%; height: 22px; background: #fff; box-shadow: 0 2px 0 var(--line), 0 -2px 0 var(--line); z-index: 2; }
+.tag { height: 104px; padding: 0 44px; border-radius: 52px; background: #fff; color: var(--ink); font: 600 50px/104px var(--head); letter-spacing: -.02em; white-space: nowrap; z-index: 6; box-shadow: 0 10px 30px rgba(24, 48, 89, .18); }
+.wintag { left: 1166px; top: 2206px; }
+.foot { left: 1110px; top: 3630px; z-index: 4; font: 500 50px/1.25 var(--ui); color: var(--grey); white-space: nowrap; }
+.foot b { color: var(--ink); font-weight: 600; }
+
+/* ── награда: камера отъезжает, виден квартал ── */
+.quarter { left: 0; top: 0; width: 2160px; height: 3840px; z-index: 3; opacity: 0; pointer-events: none; transform: scale(1.7); transform-origin: 1057px 1700px; transition: opacity .6s ease, transform .9s cubic-bezier(.3, 0, .2, 1); }
+.tw { position: absolute; transition: opacity .6s ease, transform .9s cubic-bezier(.4, 0, .2, 1); }
+.tw.side { opacity: .8; }
+.pin { position: absolute; z-index: 8; width: 130px; height: 130px; border-radius: 50%; background: var(--blue); color: #fff; font: 700 62px/130px var(--head); text-align: center; box-shadow: 0 0 0 22px rgba(0, 123, 251, .22), 0 0 0 50px rgba(0, 123, 251, .1); transform: scale(0); transition: transform .45s cubic-bezier(.3, 1.6, .5, 1) 1.5s; }
+.calc { left: 90px; top: 780px; width: 750px; z-index: 6; padding: 70px 60px 76px; border-radius: 96px; background: var(--card); opacity: 0; transform: translateY(60px); pointer-events: none; transition: opacity .45s ease, transform .45s ease; }
+.calc .cap { font: 600 46px/1 var(--head); letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.calc .sum { margin-top: 30px; font: 600 132px/1 var(--head); letter-spacing: -.05em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.calc .sum small { font: 600 54px/1 var(--head); letter-spacing: -.02em; color: var(--grey); }
+.calc p { margin: 26px 0 0; font: 500 46px/1.25 var(--ui); color: var(--grey); }
+
+.is-reward .ride, .is-final .ride { opacity: 0; pointer-events: none; }
+.is-reward .house, .is-final .house { opacity: 0; transform: scale(.5); pointer-events: none; }
+.is-reward .hint, .is-final .hint { opacity: 0; }
+.is-reward .quarter, .is-final .quarter { opacity: 1; transform: none; }
+.is-reward .pin, .is-final .pin { transform: scale(1); }
+.is-reward .calc { opacity: 1; transform: none; transition-delay: .5s; }
+
+/* ── оффер ── */
+.fin { opacity: 0; transform: translateY(70px); pointer-events: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2, .9, .3, 1); }
+.is-final .fin { opacity: 1; transform: none; pointer-events: auto; }
+.is-final .tw.side { opacity: 0; }
+.is-final .tw.main { transform: translateX(-760px); }
+.is-final .pin { transition: transform .4s ease, box-shadow .4s ease; transform: scale(.8); transform-origin: 0 50%; box-shadow: 0 0 0 14px rgba(0, 123, 251, .2); }
+.is-final .calc { opacity: 0; transform: translateY(-40px); transition-delay: 0s; }
+.flat { left: 640px; top: 600px; width: 1420px; height: 830px; border-radius: 96px; background: var(--card); z-index: 5; }
+.flat .pl { position: absolute; left: 60px; top: 60px; width: 560px; height: 710px; border-radius: 60px; background: #fff; display: grid; place-items: center; }
+.flat .pl svg { width: 440px; height: 440px; }
+.flat .proj { position: absolute; left: 680px; top: 84px; font: 500 46px/1.2 var(--ui); color: var(--grey); }
+.flat .proj b { color: var(--ink); font-weight: 600; }
+.flat .what { position: absolute; left: 680px; top: 250px; font: 600 66px/1.15 var(--head); letter-spacing: -.03em; white-space: nowrap; }
+.flat .cost { position: absolute; left: 680px; top: 440px; font: 600 104px/1 var(--head); letter-spacing: -.04em; white-space: nowrap; }
+.flat .tags { position: absolute; left: 680px; top: 620px; display: flex; gap: 20px; }
+.flat .tags span { height: 88px; padding: 0 34px; border-radius: 28px; background: #e9ecf3; font: 500 42px/88px var(--ui); white-space: nowrap; }
+.mort { left: 640px; top: 1500px; width: 1420px; height: 520px; z-index: 5; transition-delay: .1s; }
+.mort .lbl { position: absolute; left: 0; top: 0; font: 500 50px/1 var(--ui); color: var(--grey); }
+.mort .pv { position: absolute; left: 0; top: 84px; display: flex; gap: 24px; }
+.mort .pv span { width: 210px; height: 200px; border-radius: 72px; background: var(--card); font: 600 68px/200px var(--head); text-align: center; letter-spacing: -.03em; transition: background .2s ease, color .2s ease, box-shadow .2s ease; }
+.mort .pv span.on { background: var(--blue); color: #fff; box-shadow: 0 20px 36px rgba(0, 123, 251, .3); }
+.mort .sum { position: absolute; right: 0; top: 0; text-align: right; }
+.mort .sum .lbl { position: static; }
+.mort .sum b { display: block; margin-top: 30px; font: 600 170px/1 var(--head); letter-spacing: -.05em; color: var(--blue); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.mort .sum b small { font: 600 62px/1 var(--head); letter-spacing: -.02em; }
+.mort .sum b.is-bump { animation: bump .3s ease; }
+@keyframes bump { 40% { transform: scale(1.06); } }
+.mort .how { position: absolute; left: 0; top: 340px; font: 500 44px/1.3 var(--ui); color: var(--grey); width: 1420px; }
+.promo { left: 640px; top: 2110px; width: 1420px; height: 820px; border-radius: 96px; background: var(--blue); color: #fff; z-index: 5; box-shadow: 0 40px 70px rgba(0, 123, 251, .3); transition-delay: .2s; }
+.promo .cap { position: absolute; left: 80px; top: 84px; height: 92px; padding: 0 40px; border-radius: 46px; background: rgba(255, 255, 255, .2); font: 600 44px/92px var(--head); letter-spacing: .08em; text-transform: uppercase; }
+.promo h4 { position: absolute; left: 80px; top: 230px; margin: 0; font: 600 116px/1.02 var(--head); letter-spacing: -.04em; }
+.promo p { position: absolute; left: 80px; top: 590px; margin: 0; width: 640px; font: 500 48px/1.25 var(--ui); opacity: .9; }
+.qr { background: #fff; overflow: hidden; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.promo .qr { position: absolute; right: 80px; top: 110px; width: 600px; height: 600px; border-radius: 72px; padding: 44px; }
+.mini { left: 640px; top: 3010px; width: 1420px; height: 520px; border-radius: 96px; overflow: hidden; z-index: 5; transition-delay: .3s; }
+.mini img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+.mini .tag { position: absolute; left: 44px; top: 44px; }
+.office { left: 640px; top: 3600px; z-index: 4; font: 500 50px/1.25 var(--ui); color: var(--grey); white-space: nowrap; transition-delay: .35s; }
+.office b { color: var(--ink); font-weight: 600; }

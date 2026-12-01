@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OM BOX. Демо-интерактивы</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Roboto+Flex:opsz,wdth,wght@8..144,151,800&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #141414; --ink2: #46464c; --muted: #8a8a92; --line: #dcdce0; --surface: #f4f4f6; --blue: #0048ff; --bg: #fff; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.45 "Golos Text", system-ui, sans-serif; }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 16px 64px; }
+  header img { height: 34px; display: block; }
+  .label { margin-top: 40px; font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--blue); }
+  h1 { margin-top: 10px; font-family: "Roboto Flex", sans-serif; font-variation-settings: "wdth" 151; font-weight: 800;
+        font-size: clamp(30px, 5.4vw, 54px); line-height: 1.02; letter-spacing: -.01em; }
+  .lead { margin-top: 18px; max-width: 760px; font-size: 18px; color: var(--ink2); }
+  ul.arrows { margin-top: 18px; list-style: none; color: var(--ink2); }
+  ul.arrows li { padding-left: 26px; position: relative; margin-bottom: 6px; }
+  ul.arrows li::before { content: "→"; position: absolute; left: 0; color: var(--blue); font-weight: 600; }
+  .grid { margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 24px 16px; }
+  .card { color: inherit; text-decoration: none; display: block; }
+  .card img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: 14px; border: 1px solid var(--line);
+               background: var(--surface); display: block; transition: transform .25s ease, box-shadow .25s ease; }
+  .card:hover img { transform: translateY(-4px); box-shadow: 0 14px 30px rgba(20,20,20,.12); }
+  .num { margin-top: 12px; font-size: 13px; color: var(--blue); font-weight: 600; }
+  .name { font-weight: 600; }
+  .niche { font-size: 14px; color: var(--muted); }
+  footer { margin-top: 56px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><img src="logo.svg" alt="OM BOX"></header>
+  <div class="label">Демо-интерактивы</div>
+  <h1>Коснитесь и поиграйте</h1>
+  <p class="lead">Так работает интерактив на экране OM BOX: человек касается стекла и за 30 секунд проходит игру,
+  квиз или каталог, а в финале получает QR-код бренда.</p>
+  <ul class="arrows">
+    <li>Откройте любое демо. На телефоне играйте пальцем, на компьютере мышью.</li>
+    <li>Картинка вертикальная, как на экране в торговом центре.</li>
+    <li>Бренды в демо вымышленные, QR-коды ведут на заглушку.</li>
+  </ul>
+  <div class="grid">
+    <a class="card" href="frost/"><img src="thumbs/frost.jpg" alt="" loading="lazy">
+      <div class="num">01</div><div class="name">Морозное стекло</div><div class="niche">техника</div></a>
+    <a class="card" href="lipstick/"><img src="thumbs/lipstick.jpg" alt="" loading="lazy">
+      <div class="num">02</div><div class="name">Помада на стекле</div><div class="niche">косметика</div></a>
+    <a class="card" href="giftset/"><img src="thumbs/giftset.jpg" alt="" loading="lazy">
+      <div class="num">03</div><div class="name">Собери набор</div><div class="niche">подарки</div></a>
+    <a class="card" href="outfit/"><img src="thumbs/outfit.jpg" alt="" loading="lazy">
+      <div class="num">04</div><div class="name">Собери образ</div><div class="niche">одежда</div></a>
+    <a class="card" href="jewel/"><img src="thumbs/jewel.jpg" alt="" loading="lazy">
+      <div class="num">05</div><div class="name">Витрина</div><div class="niche">украшения</div></a>
+    <a class="card" href="jewel3d/"><img src="thumbs/jewel3d.jpg" alt="" loading="lazy">
+      <div class="num">06</div><div class="name">Витрина 3D</div><div class="niche">украшения</div></a>
+    <a class="card" href="bank/"><img src="thumbs/bank.jpg" alt="" loading="lazy">
+      <div class="num">07</div><div class="name">Три барабана</div><div class="niche">банки</div></a>
+    <a class="card" href="food/"><img src="thumbs/food.jpg" alt="" loading="lazy">
+      <div class="num">08</div><div class="name">Собери и крикни</div><div class="niche">еда</div></a>
+    <a class="card" href="estate/"><img src="thumbs/estate.jpg" alt="" loading="lazy">
+      <div class="num">09</div><div class="name">Лифт по этажам</div><div class="niche">недвижимость</div></a>
+    <a class="card" href="penalty/"><img src="thumbs/penalty.jpg" alt="" loading="lazy">
+      <div class="num">10</div><div class="name">Пенальти</div><div class="niche">спорт</div></a>
+    <a class="card" href="cat/"><img src="thumbs/cat.jpg" alt="" loading="lazy">
+      <div class="num">11</div><div class="name">Лазерная указка</div><div class="niche">зоотовары</div></a>
+    <a class="card" href="duel/"><img src="thumbs/duel.jpg" alt="" loading="lazy">
+      <div class="num">12</div><div class="name">Дуэль</div><div class="niche">телеком</div></a>
+    <a class="card" href="sort/"><img src="thumbs/sort.jpg" alt="" loading="lazy">
+      <div class="num">13</div><div class="name">Разбери посылки</div><div class="niche">маркетплейсы</div></a>
+    <a class="card" href="optic/"><img src="thumbs/optic.jpg" alt="" loading="lazy">
+      <div class="num">14</div><div class="name">Примерь оправу</div><div class="niche">оптика, нужна камера</div></a>
+    <a class="card" href="tower/"><img src="thumbs/tower.jpg" alt="" loading="lazy">
+      <div class="num">15</div><div class="name">Построй башню</div><div class="niche">детские товары</div></a>
+  </div>
+  <footer>OM BOX · интерактивные экраны в торговых центрах Москвы</footer>
+</div>
+</body>
+</html>

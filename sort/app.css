@@ -1,0 +1,120 @@
+/* kit.css */
+/* Общий каркас демо Om Box: холст 2160 × 3840 в центре окна, защита киоска. */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0; width: 100%; height: 100%; overflow: hidden; background: #fff;
+  overscroll-behavior: none; touch-action: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+img { -webkit-user-drag: none; user-drag: none; }
+.om-stage {
+  position: absolute; left: 50%; top: 50%;
+  width: 2160px; height: 3840px; margin: -1920px 0 0 -1080px;
+  transform-origin: 50% 50%; overflow: hidden; contain: strict;
+  touch-action: none;
+}
+/* Зона касания по ТТ: 400–2030 px. Класс для отладки раскладки: <body class="om-debug-zones"> */
+.om-debug-zones .om-stage::after {
+  content: ""; position: absolute; left: 0; right: 0; top: 400px; height: 1630px;
+  outline: 6px dashed rgba(255, 0, 80, .5); pointer-events: none; z-index: 9999;
+}
+@media (prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+/* touch-action не наследуется: ставим на всё внутри сцены, иначе ведение пальцем уходит браузеру */
+.om-stage * { touch-action: none; }
+
+/* sort.css */
+/* «Разбери посылки» — оформление в стиле вымышленного маркетплейса NEON (снято 25.11.2026): синий #005bff, маджента #f1117e,
+   тёмно-синий текст #001a34, фон #f5f7fa, оранжевый #ffa800, зелёный #10c44c; скругления 12 / 16 px (на холсте ×4).
+   Фирменный шрифт сети закрытый — здесь Golos Text. Фон белый: белое на боксе = стекло. */
+@font-face { font-family: "Golos Text"; font-weight: 400 900; src: url("fonts/golos-text.woff2") format("woff2"); }
+:root { --blue: #005bff; --pink: #f1117e; --ink: #001a34; --grey: rgba(0, 26, 52, .6); --bg: #f5f7fa; --orange: #ffa800; --green: #10c44c; --ui: "Golos Text", sans-serif; }
+.om-stage { background: #fff; color: var(--ink); font-family: var(--ui); }
+.om-stage > * { position: absolute; }
+.logo { left: 116px; top: 210px; z-index: 8; font: 900 120px/1 var(--ui); letter-spacing: -.02em; color: var(--blue); }
+.logo i { font-style: normal; color: var(--pink); }
+.headline { left: 116px; top: 360px; margin: 0; z-index: 8; font: 700 150px/.98 var(--ui); letter-spacing: -.04em; white-space: nowrap; }
+.headline em { font-style: normal; color: var(--blue); }
+.pts { right: 120px; top: 470px; z-index: 8; height: 150px; padding: 0 56px; border-radius: 48px; background: var(--bg); font: 700 84px/150px var(--ui); letter-spacing: -.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.pts small { font: 500 50px/1 var(--ui); color: var(--grey); margin-left: 14px; letter-spacing: 0; }
+
+/* лента: посылки едут слева направо */
+.belt { left: 0; top: 760px; width: 2160px; height: 250px; background: var(--ink); z-index: 3; }
+.belt::before { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255, 255, 255, .09) 0 12px, transparent 12px 150px); }
+.belt::after { content: ""; position: absolute; left: 0; right: 0; bottom: -34px; height: 34px; background: #0a2a4d; }
+.par { z-index: 6; }
+.par svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 18px 16px rgba(0, 26, 52, .28)); }
+.par.drag svg { filter: drop-shadow(0 50px 40px rgba(0, 26, 52, .3)); }
+.hand { width: 250px; height: 250px; }
+
+/* две ячейки во всю высоту: посылки складываются снизу */
+.bin { top: 1110px; width: 950px; height: 2400px; border-radius: 96px; z-index: 2; }
+.bin.a { left: 100px; background: #eaf1ff; } .bin.b { left: 1110px; background: #fde9f3; }
+.bin.hot.a { box-shadow: inset 0 0 0 12px var(--blue); } .bin.hot.b { box-shadow: inset 0 0 0 12px var(--pink); }
+.bin .cap { position: absolute; left: 50px; right: 50px; top: 50px; height: 190px; border-radius: 60px; color: #fff; display: flex; align-items: center; gap: 30px; padding: 0 44px; font: 700 68px/1.05 var(--ui); letter-spacing: -.02em; }
+.bin.a .cap { background: var(--blue); } .bin.b .cap { background: var(--pink); }
+.bin .cap svg { width: 96px; height: 96px; flex: none; }
+.bin .n { position: absolute; right: 60px; top: 290px; font: 700 110px/1 var(--ui); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.bin.a .n { color: var(--blue); } .bin.b .n { color: var(--pink); }
+.bin .n small { font: 500 46px/1 var(--ui); color: var(--grey); margin-left: 10px; letter-spacing: 0; }
+.pop { z-index: 8; height: 120px; padding: 0 40px; border-radius: 40px; color: #fff; font: 700 66px/120px var(--ui); letter-spacing: -.02em; white-space: nowrap; }
+.pop.ok { background: var(--green); } .pop.fix { background: var(--orange); color: var(--ink); } .pop.robot { background: var(--ink); }
+.foot { left: 0; top: 3620px; width: 2160px; text-align: center; z-index: 4; font: 500 50px/1 var(--ui); color: var(--grey); white-space: nowrap; }
+.foot b { color: var(--ink); font-weight: 700; }
+
+/* награда и оффер */
+.total { left: 0; top: 1500px; width: 2160px; text-align: center; z-index: 8; }
+.total b { display: block; font: 800 560px/.9 var(--ui); letter-spacing: -.06em; color: var(--blue); }
+.total span { display: block; margin-top: 30px; font: 700 120px/1 var(--ui); letter-spacing: -.03em; }
+.total small { display: block; margin-top: 40px; font: 500 60px/1.2 var(--ui); color: var(--grey); }
+.code { left: 120px; top: 740px; width: 1920px; height: 2150px; border-radius: 110px; background: var(--blue); color: #fff; z-index: 6; box-shadow: 0 40px 80px rgba(0, 91, 255, .35); }
+.code .cap { position: absolute; left: 100px; top: 100px; font: 600 56px/1 var(--ui); opacity: .85; }
+.code .big { position: absolute; left: 100px; top: 210px; font: 800 300px/.9 var(--ui); letter-spacing: -.05em; white-space: nowrap; }
+.code .big small { font: 700 110px/1 var(--ui); letter-spacing: -.02em; }
+.code p { position: absolute; left: 100px; top: 560px; margin: 0; width: 1700px; font: 500 62px/1.22 var(--ui); opacity: .92; }
+.qr { background: #fff; overflow: hidden; }
+.qr svg { display: block; width: 100%; height: 100%; }
+.code .qr { position: absolute; left: 100px; top: 870px; width: 960px; height: 960px; border-radius: 80px; padding: 70px; }
+.code .side { position: absolute; left: 1150px; top: 870px; width: 680px; }
+.code .side b { display: block; font: 800 250px/.9 var(--ui); letter-spacing: -.03em; }
+.code .side i { display: block; margin: 16px 0 70px; font: 500 52px/1.2 var(--ui); font-style: normal; opacity: .85; }
+.code .scan { position: absolute; left: 100px; bottom: 110px; font: 700 76px/1 var(--ui); letter-spacing: -.02em; }
+.sum { left: 120px; top: 2990px; width: 1920px; z-index: 6; display: flex; gap: 40px; }
+.sum div { flex: 1; height: 440px; border-radius: 80px; padding: 60px 70px; font: 500 54px/1.2 var(--ui); }
+.sum div b { display: block; font: 800 190px/1 var(--ui); letter-spacing: -.04em; margin-bottom: 10px; }
+.sum .a { background: #eaf1ff; } .sum .a b { color: var(--blue); } .sum .b { background: #fde9f3; } .sum .b b { color: var(--pink); }
+
+
+/* ── живые состояния ── */
+.headline.is-new { animation: head-in .45s cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes head-in { from { opacity: 0; transform: translateY(40px); } }
+.pts.is-bump { animation: bump .25s ease; }
+@keyframes bump { 40% { transform: scale(1.1); } }
+.belt::before { animation: belt-run var(--belt, 1s) linear infinite; background-size: 150px 100%; }
+@keyframes belt-run { to { background-position: 150px 0; } }
+.belt.is-stop::before { animation-play-state: paused; }
+.par { left: 0; top: 0; width: 300px; height: 300px; margin: -150px 0 0 -150px; will-change: transform; pointer-events: none; }
+.par.drag svg { transform: scale(1.12) rotate(6deg); }
+.par svg { transition: transform .15s ease; }
+.par.is-gone { opacity: 0; transition: opacity .3s ease; }
+.bin { transition: box-shadow .15s ease, opacity .5s ease; }
+.pop { pointer-events: none; animation: pop .9s ease-out forwards; }
+@keyframes pop { 0% { transform: translateY(20px) scale(.6); opacity: 0; } 15% { transform: none; opacity: 1; } 70% { opacity: 1; } 100% { transform: translateY(-120px); opacity: 0; } }
+.hint { left: 420px; top: 880px; width: 420px; height: 620px; z-index: 9; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
+.hint.is-on { opacity: 1; }
+.hint .arrowd { position: absolute; left: 0; top: 130px; width: 200px; height: 470px; }
+.hint .hand { position: absolute; left: 140px; top: 20px; }
+.hint svg { display: block; width: 100%; height: 100%; }
+.hint.is-on .hand { animation: hint-drop 1.8s ease-in-out infinite; }
+@keyframes hint-drop { 0%, 12% { transform: translateY(0); opacity: 1; } 65% { transform: translateY(520px); opacity: 1; } 85%, 100% { transform: translateY(560px); opacity: 0; } }
+.total { opacity: 0; transform: scale(.7); pointer-events: none; transition: opacity .35s ease, transform .45s cubic-bezier(.3, 1.5, .5, 1); }
+.total b { font-variant-numeric: tabular-nums; }
+.is-reward .total { opacity: 1; transform: none; }
+.is-reward .bin, .is-reward .par, .is-reward .belt { opacity: .35; }
+.belt { transition: opacity .5s ease; }
+.is-reward .par.on-belt { opacity: 0; }
+.fin { opacity: 0; transform: translateY(70px); pointer-events: none; transition: opacity .5s ease, transform .6s cubic-bezier(.2, .9, .3, 1); }
+.is-final .fin { opacity: 1; transform: none; }
+.is-final .bin, .is-final .par, .is-final .belt, .is-final .pts, .is-final .total, .is-final .hint { opacity: 0; }
+.sum.fin { transition-delay: .12s; }

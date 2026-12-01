@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Собери образ · ZARYA · Om Box</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="om-stage" id="stage">
+  <div class="logo">ZARYA</div>
+  <h1 class="headline" id="headline"></h1>
+
+  <div class="play" id="play">
+    <div class="hair" style="top:426px"></div><div class="hair" style="top:906px"></div><div class="hair" style="top:1426px"></div>
+    <div class="belt b-top" id="belt0" data-belt="0"></div>
+    <div class="belt b-bottom" id="belt1" data-belt="1"></div>
+    <div class="belt b-shoes" id="belt2" data-belt="2"></div>
+    <div class="tag" style="top:466px"><span id="tag0"></span><small id="num0"></small></div>
+    <div class="tag" style="top:946px"><span id="tag1"></span><small id="num1"></small></div>
+    <div class="tag" style="top:1466px"><span id="tag2"></span><small id="num2"></small></div>
+    <div class="cap" id="cap0" style="top:466px"><b></b><span></span></div>
+    <div class="cap" id="cap1" style="top:946px"><b></b><span></span></div>
+    <div class="cap" id="cap2" style="top:1466px"><b></b><span></span></div>
+    <div class="hand" id="hand" aria-hidden="true"><i></i><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-width="3.4"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.500V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.860-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/></g><g stroke="#232323" stroke-width=".9"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.500V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.800 0-4.500-.860-5.990-2.340l-3.600-3.600a2 2 0 0 1 2.830-2.820L7 15"/></g></svg></div>
+    <div class="bar" id="bar">
+      <div class="mix" data-act="mix" id="mix"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></svg></div>
+      <div class="go" data-act="go" id="go">
+        <div class="sum"><i id="sumTag"></i><b id="sum"></b></div>
+        <div class="take"><span id="goText"></span><svg viewBox="0 0 44 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h39M31 3l10 9-10 9"/></svg></div>
+      </div>
+      <em id="barLine"></em>
+    </div>
+  </div>
+
+  <div class="book" id="book">
+    <h4><span id="bookTitle"></span><b id="bookCount"></b></h4>
+    <p id="bookText"></p>
+    <div class="looks" id="looks"></div>
+  </div>
+  <div class="strip" id="strip"><div id="stripRun"></div></div>
+  <div class="dock" id="dock"><div class="qr" id="dockQr"></div><div id="dockText"></div></div>
+
+  <div class="frame" id="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="look" id="look"></div>
+  <div class="shot" id="shot"><span id="shotTag"></span><b id="shotSum"></b></div>
+
+  <div class="slot" id="slot"></div>
+  <div class="printer" id="printer">
+    <section class="bill" id="bill" aria-live="polite">
+      <div class="lg">ZARYA</div>
+      <h5 id="billTitle"></h5>
+      <div id="billRows"></div>
+      <p class="sum"><span id="billSumLabel"></span><span id="billSum"></span></p>
+      <p class="dsc"><span id="billDscLabel"></span><span id="billDsc"></span></p>
+      <p class="tot"><span id="billTotLabel"></span><b id="billTot"></b></p>
+      <div class="qr" id="finalQr"></div>
+      <div class="scan" id="billScan"></div>
+    </section>
+  </div>
+  <div class="where" id="where"><i>ZARYA</i><span id="whereLine"></span></div>
+  <div class="wsub" id="whereSub"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

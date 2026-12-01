@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Построй башню · Детская планета · OM BOX</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="om-stage" id="stage">
+  <div class="logo" id="brand"></div>
+  <h1 class="headline" id="headline"></h1>
+  <div class="pts" id="pts"><b id="ptsNum">0</b><small id="ptsWord"></small></div>
+
+  <div class="rail play"></div>
+  <div class="trolley play" id="trolley"></div>
+  <div class="ghost play" id="ghost"></div>
+  <div class="ruler play" id="ruler"></div>
+  <div class="rcap play" id="rulerCap"></div>
+  <div class="base play"></div>
+  <div id="cubes"></div>
+  <div class="pill" id="pill"></div>
+  <div class="hint" id="hint" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#fff" stroke-width="3.6"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></g><g stroke="#10182b" stroke-width="1.1"><path d="M22 14a8 8 0 0 1-8 8"/><path d="M18 11v-1a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V9a2 2 0 0 0-2-2a2 2 0 0 0-2 2v1"/><path d="M10 9.5V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v10"/><path d="M18 11a2 2 0 1 1 4 0v3a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></g></svg></div>
+  <div class="rocket" id="rocket"><svg viewBox="0 0 120 208"><path class="flame" d="M46 156Q60 226 74 156Z" fill="#ffc400"/><path class="flame" d="M53 156Q60 196 67 156Z" fill="#ff3b4f"/><path d="M60 4C92 34 100 84 96 134H24C20 84 28 34 60 4Z" fill="#fff" stroke="#10182b" stroke-width="6"/><path d="M60 4C74 18 84 36 90 56H30C36 36 46 18 60 4Z" fill="#ff3b4f" stroke="#10182b" stroke-width="6" stroke-linejoin="round"/><circle cx="60" cy="88" r="17" fill="#00c2fc" stroke="#10182b" stroke-width="6"/><path d="M24 104L4 150H28Z M96 104L116 150H92Z" fill="#0575f5" stroke="#10182b" stroke-width="6" stroke-linejoin="round"/><path d="M40 136H80L72 156H48Z" fill="#8490a3" stroke="#10182b" stroke-width="6" stroke-linejoin="round"/></svg></div>
+  <div class="tag ok total" id="total"></div>
+
+  <section class="planet fin" aria-live="polite"><div class="sp" style="left:240px;top:180px;width:260px;height:260px"></div><div class="sp" style="left:1260px;top:520px;width:180px;height:180px"></div><div class="sp" style="left:300px;top:1180px;width:210px;height:210px"></div><div class="cap" id="offerCap"></div><div class="big" id="offerBig"></div><div class="what" id="offerWhat"></div><div class="qr" id="finalQr"></div></section>
+  <div class="ring fin"></div>
+  <div class="scan fin"><span id="scan"></span><small id="scanNote"></small></div>
+  <div class="word fin" id="word"></div>
+  <div class="foot" id="where"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
