@@ -1,0 +1,2054 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=2160, height=3840, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Кто ты из Йокими? — 2160x3840 Киоск</title>
+  <style>
+    /* ==========================================================================
+       ГЛАВНАЯ ПАНЕЛЬ НАСТРОЙКИ РАЗМЕРОВ И ПОЗИЦИЙ (ВСЕ ЗНАЧЕНИЯ В ПИКСЕЛЯХ ПОД 2160x3840)
+       Меняйте числа ниже, чтобы увеличить/уменьшить или сдвинуть любой элемент!
+       ========================================================================== */
+    :root {
+      /* --- ЦВЕТА БРЕНДА --- */
+      --yokimi-red: #E51A22;
+      --yokimi-purple: #DFA4FF;
+      --yokimi-yellow: #FFC700;
+
+      /* --- 0. ПОДЪЁМ ЭКРАНОВ СТАРТА, ТАПОВ И ФИНАЛА (отрицательное = выше) --- */
+      --screen-shift-y: -100px;
+
+      /* --- 0а. ДЕТСКИЙ РЕЖИМ (кнопка справа внизу меняет местами коробку и силуэты) --- */
+      --kid-btn-size: 200px;              /* Диаметр кнопки детского режима (минимум по ТТ — 200 px) */
+      --kid-btn-right: 155px;             /* Отступ кнопки от правого края */
+      --kid-btn-top: 2190px;              /* Позиция кнопки сверху (до общего подъёма экрана): справа под коробкой, над силуэтами */
+      --kid-silhouettes-height: 760px;    /* Высота блока силуэтов, когда он наверху */
+      --kid-box-zone-height: 1300px;      /* Высота зоны коробки в детском режиме (коробка ~0,7–1,2 м от пола) */
+      --kid-final-silhouettes-top: 330px; /* Отступ силуэтов сверху на финале детского режима */
+      --kid-final-top-drop: 483px;        /* Насколько опустить силуэты и логотипы на финале детского режима: от логотипов до текста столько же, сколько во взрослом */
+
+      /* --- 1. ВЕРХНЯЯ ШКАЛА ПРОГРЕССА (Экраны box-2 .. box-4) --- */
+      --progress-top-offset: 558px;       /* Отступ шкалы сверху экрана (больше = ниже) */
+      --progress-side-padding: 240px;     /* Отступы шкалы слева и справа (меньше = шкала шире) */
+      --progress-height: 65px;            /* Толщина (высота) самой полоски прогресса */
+
+      /* --- 2. ЗАГОЛОВКИ («Кто ты из Йокими?», «Тапай!», «Быстрее!», «Почти!») --- */
+      --title-top-offset: 128px;           /* Отступ заголовка от блока шкалы прогресса */
+      --title-font-size: 134px;           /* Размер шрифта главного заголовка */
+      --subtitle-font-size: 62px;         /* Размер шрифта подзаголовка «Тапай по коробке, чтобы открыть» */
+      --subtitle-top-gap: 30px;           /* Расстояние между заголовком и подзаголовком */
+
+      /* --- 3. ЗАКРЫТАЯ КОРОБКА И ЗОНА ТАПА (Экраны box-1 .. box-4) --- */
+      --closed-box-width: 760px;          /* Ширина картинки закрытой коробки (увеличьте, чтобы сделать коробку больше) */
+      --closed-box-height: 1000px;        /* Высота картинки закрытой коробки */
+      --closed-box-offset-y: -160px;         /* Сдвиг коробки по вертикали (отрицательное = выше, положительное = ниже) */
+      --box-tap-zone-width: 1260px;       /* Ширина кликабельной зоны вокруг коробки */
+      --box-tap-zone-height: 1380px;      /* Высота кликабельной зоны вокруг коробки */
+
+      /* --- 4. ИКОНКА РУКИ И КРУЖКА ТАПА НА СТАРТЕ (Экран box-1) --- */
+      --hand-prompt-size: 420px;          /* Общий размер блока подсказки с рукой */
+      --hand-icon-size: 310px;            /* Размер самой картинки фиолетовой руки */
+      --hand-circle-size: 200px;          /* Диаметр белого пульсирующего кружка под пальцем */
+      --hand-offset-right: 40px;          /* Позиция руки справа относительно коробки (меньше = правее) */
+      --hand-offset-bottom: 95px;         /* Позиция руки снизу относительно коробки (больше = выше) */
+
+      /* --- 5. ЖЕЛТОЕ СВЕЧЕНИЕ И ЗВЕЗДОЧКИ ПРИ ТАПАХ (Экраны box-2 .. box-4) --- */
+      --box-glow-size: 1380px;            /* Диаметр желтого свечения позади коробки */
+      --tap-star-size: 88px;              /* Базовый размер вылетающей звездочки при тапе */
+
+      /* --- 6. НИЖНЯЯ СЕТКА СИЛУЭТОВ 5x3 (Экраны box-1 .. box-4 и box-6) --- */
+      --silhouettes-zone-height: 1400px;  /* Высота всего нижнего блока с силуэтами */
+      --silhouette-cell-width: 200px;     /* Ширина одного силуэта в сетке */
+      --silhouette-cell-height: 240px;    /* Высота одного силуэта в сетке */
+      --silhouette-gap-col: 30px;         /* Горизонтальный отступ между силуэтами */
+      --silhouette-gap-row: 44px;         /* Вертикальный отступ между рядами силуэтов */
+      --bottom-caption-size: 64px;        /* Размер шрифта подписи «Внутри 1 из 16 Йокими» */
+      --bottom-caption-top-gap: 64px;     /* Отступ подписи «Внутри 1 из 16 Йокими» от сетки */
+
+      /* --- 7. ЭКРАН ОТКРЫТИЯ КОРОБКИ: ВЫПРЫГИВАЮЩИЙ ГЕРОЙ, ДВУХСЛОЙНАЯ КОРОБКА, БАБЛ И 36 КОНФЕТТИ (Экран box-5) --- */
+      --open-hero-width: 1700px;          /* Ширина выпрыгивающего Йокими на экране открытия (box-5) */
+      --open-hero-height: 1860px;         /* Высота выпрыгивающего Йокими на экране открытия (box-5) */
+      --open-hero-start-depth-y: 780px;   /* Глубина старта героя внутри коробки перед прыжком (прячется за лицевым слоем) */
+      --open-hero-jump-peak-y: -95px;     /* Высота подпрыгивания героя в верхней точке вылета (отрицательное = выше) */
+      --open-hero-overlap-bottom: -260px;
+      --open-hero-shift-left: 0px;        /* Сдвиг героя влево на половину этого значения (как в макете box-5) */ /* Финальная посадка: насколько низ героя уходит внутрь за передний слой коробки */
+
+      /* Передний (лицевой) слой открытой коробки — перекрывает место вылета спереди (z-index: 30) */
+      --open-box-width: 1160px;           /* Ширина передней (лицевой) части открытой коробки внизу экрана box-5 */
+      --open-box-height: 1480px;          /* Высота передней (лицевой) части открытой коробки внизу экрана box-5 */
+
+      /* Задний слой (задник/внутренняя спинка) открытой коробки — находится позади игрушки (z-index: 10) */
+      --open-box-back-width: 1160px;      /* Ширина задника открытой коробки (по умолчанию равна передней части) */
+      --open-box-back-height: 1480px;     /* Высота задника открытой коробки */
+      --open-box-back-offset-y: 0px;      /* Сдвиг задника вверх/вниз относительно передней части (отрицательное = выше) */
+
+      --open-stage-bottom-pad: 340px;     /* Отступ открытой коробки от нижнего края экрана 3840px */
+
+      --tilted-badge-top: 400px;          /* Позиция красной плашки «Ты – Имбри Ням» сверху (меньше = выше) */
+      --tilted-badge-right: 90px;        /* Позиция красной плашки справа (больше = левее) */
+      --tilted-badge-font-size: 96px;     /* Размер текста внутри плашки «Ты – ...» */
+      --tilted-badge-rotate: 15deg;       /* Угол наклона красной плашки «Ты – ...» */
+
+      /* Точка вылета 36 слоев конфетти (внутри между задником и лицевой стенкой открытой коробки на box-5) */
+      --confetti-origin-x: 1080px;        /* Центр вылета конфетти по горизонтали (1080px = ровно центр экрана 2160px) */
+      --confetti-origin-y: 2480px;        /* Центр вылета конфетти по вертикали (внутри коробки за передней стенкой) */
+      --confetti-global-scale: 1;         /* Глобальный множитель размера всех 36 конфетти (например: 1.3 = все на 30% крупнее, 0.8 = меньше) */
+
+      /* --- 8. ФИНАЛЬНЫЙ ЭКРАН (Экран box-6) --- */
+      /* Шапка с логотипами */
+      --final-logos-top-pad: 540px;       /* Отступ логотипов сверху экрана */
+      --final-logos-side-pad: 348px;
+      --final-logos-right-pad: 411px;      /* Боковые отступы логотипов слева и справа */
+      --logo-5ka-width: 705px;            /* Ширина логотипа «Пятёрочка» (слева) */
+      --logo-5ka-height: 150px;           /* Высота логотипа «Пятёрочка» */
+      --logo-yokimi-width: 510px;         /* Ширина логотипа «Йокими 2» (справа) */
+      --logo-yokimi-height: 160px;        /* Высота логотипа «Йокими 2» */
+
+      /* Левая колонка: имя героя, описание, QR-код */
+      --final-pill-font-size: 68px;       /* Размер шрифта имени героя в красной плашке */
+      --final-desc-font-size: 46px;       /* Размер шрифта текста описания характера героя */
+      --final-desc-max-width: 740px;      /* Максимальная ширина текстового блока описания */
+      --final-qr-box-size: 341px;         /* Размер квадратной рамки QR-кода (ширина и высота) */
+      --final-qr-label-size: 46px;        /* Размер шрифта подписи «Узнай, как получить своего Йокими» */
+
+      /* Правая колонка: крупный Йокими на финале */
+      --final-hero-width: 1340px;         /* Ширина Йокими на финальном экране (увеличьте, чтобы сделать еще больше) */
+      --final-hero-height: 1340px;        /* Высота Йокими на финальном экране */
+      --final-hero-offset-y: -40px;       /* Сдвиг Йокими вверх/вниз на финале (отрицательное число поднимает героя выше!) */
+      --final-hero-offset-x: -35px;         /* Сдвиг Йокими влево/вправо на финале (отрицательное = левее, положительное = правее) */
+    }
+
+    /* Шрифт Пятёрочки локальными файлами (сеть на боксе запрещена) */
+    @font-face { font-family: '5ka Sans Design'; src: url('assets/fonts/5kaSansDesign-Regular.woff2') format('woff2'); font-weight: 400 500; font-display: block; }
+    @font-face { font-family: '5ka Sans Design'; src: url('assets/fonts/5kaSansDesign-SemiBold.woff2') format('woff2'); font-weight: 600 700; font-display: block; }
+    @font-face { font-family: '5ka Sans Design'; src: url('assets/fonts/5kaSansDesign-Black.woff2') format('woff2'); font-weight: 800 900; font-display: block; }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #111111;
+      color: #111827;
+      font-family: '5ka Sans Design', -apple-system, BlinkMacSystemFont, sans-serif;
+      touch-action: none;
+      overscroll-behavior: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       СТРОГИЙ ХОЛСТ 2160 x 3840 ПИКСЕЛЕЙ
+       Внутри этого контейнера страница ВСЕГДА имеет размер ровно 2160x3840 px.
+       ========================================================================== */
+    .stage-2160x3840 {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 2160px;
+      height: 3840px;
+      min-width: 2160px;
+      min-height: 3840px;
+      max-width: 2160px;
+      max-height: 3840px;
+      background: #ffffff;
+      overflow: hidden;
+      transform: translate(-50%, -50%);
+      transform-origin: center center;
+      flex-shrink: 0;
+    }
+
+    /* ============================================================
+       ДЕТСКИЙ РЕЖИМ: кнопка, коробка внизу, силуэты наверху
+       ============================================================ */
+    .kid-mode-btn {
+      position: absolute;
+      right: var(--kid-btn-right);
+      top: var(--kid-btn-top);
+      width: var(--kid-btn-size);
+      height: var(--kid-btn-size);
+      border-radius: 50%;
+      background: #A928C6;
+      box-shadow: 0 14px 40px rgba(169, 40, 198, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+      animation: kidBtnNudge 3.2s ease-in-out infinite;
+    }
+
+    .kid-mode-btn svg {
+      width: 62%;
+      height: 62%;
+    }
+
+    /* Раз в 3,2 с кнопка слегка подпрыгивает, чтобы её заметили */
+    @keyframes kidBtnNudge {
+      0%, 70%, 100% { transform: translateY(0) scale(1); }
+      78% { transform: translateY(-22px) scale(1.04); }
+      86% { transform: translateY(0) scale(0.98); }
+      92% { transform: translateY(-8px) scale(1.01); }
+    }
+
+    /* Включённый детский режим: кнопка в обводке */
+    #screen-play.kid .kid-mode-btn {
+      box-shadow: 0 0 0 14px #ffffff, 0 0 0 26px #A928C6, 0 14px 40px rgba(169, 40, 198, 0.35);
+    }
+
+    #screen-play.kid .top-progress-zone { order: 0; }
+    #screen-play.kid .title-zone { order: 1; }
+    #screen-play.kid .bottom-silhouettes-zone {
+      order: 2;
+      height: var(--kid-silhouettes-height);
+      padding-top: 30px;
+      padding-bottom: 0;
+    }
+    #screen-play.kid .box-stage-zone {
+      order: 3;
+      flex: 0 0 var(--kid-box-zone-height);
+    }
+
+    /* Финал детского режима: силуэты наверху, логотипы, ниже имя, описание, QR и герой */
+    #screen-final.kid .bottom-silhouettes-zone {
+      order: 0;
+      height: auto;
+      padding-top: var(--kid-final-silhouettes-top);
+      padding-bottom: 0;
+    }
+    #screen-final.kid .final-top-logos {
+      order: 1;
+      padding-top: 120px;
+      height: 420px;
+    }
+    #screen-final.kid .final-middle-columns {
+      order: 2;
+    }
+
+    /* Силуэты и логотипы опускаем вместе, блок с текстом и игрушкой остаётся на месте */
+    #screen-final.kid .bottom-silhouettes-zone,
+    #screen-final.kid .final-top-logos {
+      transform: translateY(var(--kid-final-top-drop));
+    }
+
+    /* Экраны внутри холста 2160x3840 */
+    .screen {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2160px;
+      height: 3840px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 1;
+    }
+
+    /* Подъём интерфейса: старт, тапы и финал выше на --screen-shift-y; экран вылета (box-5) на месте */
+    #screen-play,
+    #screen-final {
+      transform: translateY(var(--screen-shift-y));
+    }
+
+    .screen.active {
+      opacity: 1;
+      pointer-events: auto;
+      z-index: 10;
+    }
+
+    /* Стили слотов под ваши картинки и видео */
+    .img-slot {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .img-slot.is-empty {
+      display: none !important;
+    }
+
+    /* Рамка-заглушка (видна только пока вы не прописали путь к картинке в ASSETS / HEROES) */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      border: 5px dashed #cbd5e1;
+      border-radius: 28px;
+      background: rgba(248, 250, 252, 0.88);
+      color: #64748b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .img-placeholder.hidden {
+      display: none !important;
+    }
+
+    .video-slot {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    .video-slot.loaded {
+      display: block;
+    }
+
+    /* ============================================================
+       BOX-1 .. BOX-4: ШКАЛА ПРОГРЕССА И ЗАГОЛОВКИ
+       Чтобы поменять высоту или отступы шкалы — правьте --progress-* в :root
+       ============================================================ */
+    .top-progress-zone {
+      width: 2160px;
+      padding-top: var(--progress-top-offset);
+      padding-left: var(--progress-side-padding);
+      padding-right: var(--progress-side-padding);
+      height: calc(var(--progress-top-offset) + var(--progress-height));
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .charge-bar-track {
+      width: 100%;
+      height: var(--progress-height);
+      background-color: #EBEBEB;
+      border-radius: 9999px;
+      overflow: hidden;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    .charge-bar-track.visible {
+      opacity: 1;
+    }
+
+    .charge-bar-fill {
+      height: 100%;
+      background-color: var(--yokimi-red);
+      border-radius: 9999px;
+      width: 15%;
+    }
+
+    /* Блок заголовка («Кто ты из Йокими?», «Тапай!», «Быстрее!», «Почти!»)
+       Чтобы увеличить/уменьшить шрифт — правьте --title-font-size и --subtitle-font-size в :root */
+    .title-zone {
+      width: 2160px;
+      margin-top: var(--title-top-offset);
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 140px;
+      flex-shrink: 0;
+    }
+
+    .main-heading {
+      font-size: var(--title-font-size);
+      font-weight: 900;
+      color: #111111;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-align: center;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .main-heading.pop {
+      transform: scale(1.07);
+    }
+
+    .sub-heading {
+      margin-top: var(--subtitle-top-gap);
+      font-size: var(--subtitle-font-size);
+      font-weight: 600;
+      color: #1f2937;
+      text-align: center;
+    }
+
+    /* ============================================================
+       BOX-1 .. BOX-4: ЦЕНТРАЛЬНАЯ КОРОБКА, СВЕЧЕНИЕ, ЗВЕЗДЫ И РУКА
+       Чтобы изменить размер коробки — правьте --closed-box-width и --closed-box-height в :root
+       ============================================================ */
+    .box-stage-zone {
+      flex: 1;
+      width: 2160px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
+    }
+
+    .box-tap-zone {
+      position: relative;
+      width: var(--box-tap-zone-width);
+      height: var(--box-tap-zone-height);
+      margin-top: var(--closed-box-offset-y);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    /* Желтое свечение позади коробки на экранах box-2 .. box-4
+       Размер регулируется переменной --box-glow-size в :root */
+    .box-yellow-glow {
+      position: absolute;
+      width: var(--box-glow-size);
+      height: var(--box-glow-size);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 214, 0, 0.56) 0%, rgba(255, 214, 0, 0.22) 42%, rgba(255, 214, 0, 0) 72%);
+      opacity: 0;
+      transform: scale(0.75);
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Слой разлетающихся при тапах звездочек (box-2 .. box-4)
+       Размер звездочки регулируется переменной --tap-star-size в :root */
+    .stars-layer {
+      position: absolute;
+      inset: -220px;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    @keyframes starBurst {
+      0% {
+        transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+        opacity: 0;
+      }
+      25% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--sc)) rotate(var(--rot));
+        opacity: 0;
+      }
+    }
+
+    .star-particle {
+      position: absolute;
+      width: var(--tap-star-size);
+      height: var(--tap-star-size);
+      pointer-events: none;
+      animation: starBurst 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .star-css-fallback {
+      width: 100%;
+      height: 100%;
+      background-color: var(--yokimi-yellow);
+      border-radius: 16px;
+      transform: rotate(18deg);
+      box-shadow: 0 6px 18px rgba(255, 199, 0, 0.45);
+    }
+
+    /* Тени под коробками: мягкий эллипс, нарисованный кодом */
+    .box-ground-shadow,
+    .open-box-ground-shadow {
+      position: absolute;
+      left: 50%;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.28) 0%, rgba(0, 0, 0, 0.12) 45%, rgba(0, 0, 0, 0) 72%);
+      pointer-events: none;
+    }
+
+    .box-ground-shadow {
+      width: 820px;
+      height: 150px;
+      top: calc(50% + var(--closed-box-height) / 2 - 85px);
+      transform: translateX(-50%);
+      z-index: 19;
+    }
+
+    .open-box-ground-shadow {
+      width: 1220px;
+      height: 190px;
+      bottom: calc(var(--open-stage-bottom-pad) - 95px);
+      transform: translateX(-50%);
+      z-index: 9;
+    }
+
+    /* Контейнер самой закрытой коробки */
+    .box-visual-wrap {
+      position: relative;
+      width: var(--closed-box-width);
+      height: var(--closed-box-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 20;
+    }
+
+    /* Анимация плавного покачивания (коробка на старте и Йокими на финале) */
+    @keyframes idleSway {
+      0%, 100% {
+        transform: rotate(-2.2deg) translateY(0px);
+      }
+      50% {
+        transform: rotate(2.2deg) translateY(-18px);
+      }
+    }
+
+    .sway-loop {
+      animation: idleSway 2.6s ease-in-out infinite;
+      transform-origin: center bottom;
+    }
+
+    /* Иконка руки и пульсирующего кружка на стартовом экране (box-1)
+       Позиция и размер регулируются переменными --hand-* в :root */
+    @keyframes tapPulse {
+      0%, 100% {
+        transform: scale(0.94);
+      }
+      50% {
+        transform: scale(1.08);
+      }
+    }
+
+    .tap-hand-prompt {
+      position: absolute;
+      right: var(--hand-offset-right);
+      bottom: var(--hand-offset-bottom);
+      width: var(--hand-prompt-size);
+      height: var(--hand-prompt-size);
+      pointer-events: none;
+      z-index: 35;
+      animation: tapPulse 1.4s ease-in-out infinite;
+    }
+
+    .tap-circle-ring {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      width: var(--hand-circle-size);
+      height: var(--hand-circle-size);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.65);
+      border: 8px solid #ffffff;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .tap-hand-holder {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: var(--hand-icon-size);
+      height: var(--hand-icon-size);
+    }
+
+    /* ============================================================
+       НИЖНЯЯ СЕТКА СИЛУЭТОВ 5x3 (box-1..box-4 и box-6)
+       Чтобы изменить размер силуэтов или отступы между ними — правьте --silhouette-* в :root
+       ============================================================ */
+    .bottom-silhouettes-zone {
+      width: 2160px;
+      height: var(--silhouettes-zone-height);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 40px;
+      padding-bottom: 140px;
+      flex-shrink: 0;
+    }
+
+    .silhouettes-grid {
+      display: grid;
+      grid-template-columns: repeat(8, var(--silhouette-cell-width));
+      grid-auto-rows: var(--silhouette-cell-height);
+      gap: var(--silhouette-gap-row) var(--silhouette-gap-col);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .silhouette-cell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .silhouette-fallback {
+      width: 82%;
+      height: 88%;
+      background-color: var(--yokimi-purple);
+      border-radius: 46% 46% 40% 40%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 28px;
+      font-weight: 800;
+    }
+
+    .silhouette-cell.is-won .silhouette-fallback {
+      background-color: #b45309;
+      color: #ffffff;
+      transform: scale(1.08);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .bottom-caption {
+      margin-top: var(--bottom-caption-top-gap);
+      font-size: var(--bottom-caption-size);
+      font-weight: 400;
+      color: #5c5c5c;
+      text-align: center;
+    }
+
+    /* ============================================================
+       BOX-5: ЭКРАН ОТКРЫТИЯ КОРОБКИ (2 СЛОЯ), ВЫПРЫГИВАЮЩИЙ ГЕРОЙ И 36 СЛОЕВ КОНФЕТТИ
+       Порядок слоёв (z-index), создающий эффект вылета ИЗНУТРИ коробки:
+       1. Задник открытой коробки (.open-box-back-layer): z-index: 10 (самый дальний слой)
+       2. 36 конфетти (.confetti-36-stage): z-index: 15 (вылетают перед задником, но из-за передней стенки)
+       3. Персонаж (.open-hero-container): z-index: 20 (выпрыгивает перед задником, из-за передней стенки)
+       4. Передняя лицевая часть коробки (.open-box-front-layer): z-index: 30 (перекрывает место вылета спереди)
+       5. Красный бабл «Ты – ...» (.tilted-red-badge): z-index: 35
+       ============================================================ */
+    .open-stage-zone {
+      position: relative;
+      width: 2160px;
+      height: 3840px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: var(--open-stage-bottom-pad);
+      overflow: hidden;
+    }
+
+    /* СЛОЙ 1 (z-index: 10): Задник открытой коробки (стоит строго за игрушкой и конфетти) */
+    .open-box-back-layer {
+      position: absolute;
+      left: 50%;
+      bottom: calc(var(--open-stage-bottom-pad) - var(--open-box-back-offset-y, 0px));
+      transform: translateX(-50%);
+      width: var(--open-box-back-width);
+      height: var(--open-box-back-height);
+      z-index: 10;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    /* СЛОЙ 2 (z-index: 15): Контейнер для 36 разлетающихся слоев конфетти */
+    .confetti-36-stage,
+    .confetti-36-container {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 2160px;
+      height: 3840px;
+      pointer-events: none;
+      z-index: 15;
+      overflow: hidden;
+    }
+
+    /* Вылет каждого из 36 слоев конфетти изнутри коробки (--confetti-origin-x, --confetti-origin-y)
+       на своё финальное место (--tx, --ty) */
+    @keyframes confettiBurstOut {
+      0% {
+        transform: translate3d(-50%, -50%, 0) scale(0.2) rotate(var(--rot-start));
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(
+            calc(-50% + var(--tx)),
+            calc(-50% + var(--ty)),
+            0
+          )
+          scale(calc(var(--layer-scale, 1) * var(--confetti-global-scale, 1)))
+          rotate(var(--rot-end));
+        opacity: 1;
+      }
+    }
+
+    /* Живая плавающая анимация конфетти на своих местах (выполняется на внутреннем контейнере,
+       поэтому нет никакого рывка при остановке основного полёта!) */
+    @keyframes confettiAliveFloat {
+      0% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+      }
+      33% {
+        transform: translate3d(var(--float-x, 14px), var(--float-y, -18px), 0) rotate(var(--float-rot, 12deg)) scale(var(--float-scale, 1.06));
+      }
+      66% {
+        transform: translate3d(calc(var(--float-x, 14px) * -0.7), calc(var(--float-y, -18px) * 0.6), 0) rotate(calc(var(--float-rot, 12deg) * -0.8)) scale(0.96);
+      }
+      100% {
+        transform: translate3d(0px, 0px, 0) rotate(0deg) scale(1);
+      }
+    }
+
+    .confetti-piece-36 {
+      position: absolute;
+      left: var(--confetti-origin-x);
+      top: var(--confetti-origin-y);
+      width: var(--w, 90px);
+      height: var(--h, 90px);
+      pointer-events: none;
+      will-change: transform, opacity;
+      opacity: 0;
+    }
+
+    .confetti-piece-36.burst-active {
+      animation: confettiBurstOut var(--dur, 920ms) cubic-bezier(0.16, 1, 0.3, 1) var(--delay, 0ms) forwards;
+    }
+
+    /* Внутренняя обёртка конфетти, которая плавно парит и покачивается в воздухе */
+    .confetti-piece-inner {
+      width: 100%;
+      height: 100%;
+      will-change: transform;
+    }
+
+    .confetti-piece-inner.alive-active {
+      animation: confettiAliveFloat var(--float-dur, 2.6s) ease-in-out var(--float-delay, 0ms) infinite;
+    }
+
+    .confetti-layer-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    /* Красивая CSS-заглушка для каждого из 36 слоев конфетти, пока не подставлена своя PNG картинка */
+    .confetti-layer-fallback {
+      width: 100%;
+      height: 100%;
+      background: var(--fallback-bg, #E51A22);
+      border-radius: var(--fallback-radius, 18px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 20px;
+      font-weight: 800;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Выпрыгивающий крупный герой на box-5 (z-index: 20 — находится позади открытой коробки z-index: 30,
+       поэтому визуально выпрыгивает прямо изнутри коробки)
+       Чтобы изменить размер или высоту выпрыгивания — правьте --open-hero-* в :root */
+    .open-hero-container,
+    .open-hero-wrap {
+      position: relative;
+      width: var(--open-hero-width);
+      height: var(--open-hero-height);
+      margin-bottom: var(--open-hero-overlap-bottom);
+      margin-right: var(--open-hero-shift-left, 0px); /* сдвиг героя влево, чтобы плашка справа не закрывала брелок */
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Наклонённый красный бабл «Ты – Имбри Ням» справа сверху от героя (box-5)
+       Чтобы сдвинуть или изменить наклон — правьте --tilted-badge-* в :root */
+    .tilted-red-badge {
+      position: absolute;
+      top: var(--tilted-badge-top);
+      right: var(--tilted-badge-right);
+      background-color: var(--yokimi-red);
+      color: #ffffff;
+      font-size: var(--tilted-badge-font-size);
+      font-weight: 800;
+      padding: 32px 86px;
+      border-radius: 9999px;
+      transform: rotate(var(--tilted-badge-rotate));
+      box-shadow: 0 18px 42px rgba(229, 26, 34, 0.28);
+      z-index: 35;
+      white-space: nowrap;
+    }
+
+    /* СЛОЙ 4 (z-index: 30): Передняя (лицевая) часть открытой коробки внизу экрана box-5
+       (перекрывает место, откуда выпрыгивает герой и вылетает конфетти)
+       Чтобы увеличить/уменьшить коробку — правьте --open-box-width и --open-box-height в :root */
+    .open-box-front-layer,
+    .open-box-bottom,
+    .open-box-wrap {
+      position: relative;
+      width: var(--open-box-width);
+      height: var(--open-box-height);
+      z-index: 30;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    /* Анимация выпрыгивания персонажа из-за открытой коробки */
+    @keyframes heroJumpOut {
+      0% {
+        transform: translateY(var(--open-hero-start-depth-y, 780px)) scale(0.35) rotate(0deg);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      66% {
+        transform: translateY(var(--open-hero-jump-peak-y, -95px)) scale(1.04) rotate(2deg);
+        opacity: 1;
+      }
+      84% {
+        transform: translateY(14px) scale(0.995) rotate(-0.8deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(0px) scale(1) rotate(0deg);
+        opacity: 1;
+      }
+    }
+
+    /* Бесшовное покачивание после прыжка: начинается ровно с 0px и 0deg,
+       поэтому в момент смены анимаций (0.86s) нет скачка координат или угла */
+    @keyframes openHeroSmoothSway {
+      0% {
+        transform: translateY(0px) scale(1) rotate(0deg);
+      }
+      25% {
+        transform: translateY(-12px) scale(1) rotate(2deg);
+      }
+      50% {
+        transform: translateY(0px) scale(1) rotate(0deg);
+      }
+      75% {
+        transform: translateY(-12px) scale(1) rotate(-2deg);
+      }
+      100% {
+        transform: translateY(0px) scale(1) rotate(0deg);
+      }
+    }
+
+    /* Только выпрыгивание (без покачивания после приземления) */
+    .hero-jump-anim {
+      animation: heroJumpOut 0.86s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      transform-origin: center bottom;
+    }
+
+    /* Выпрыгивание + бесшовный переход в плавное покачивание */
+    .hero-jump-with-sway {
+      animation:
+        heroJumpOut 0.86s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+        openHeroSmoothSway 2.8s ease-in-out 0.86s infinite;
+      transform-origin: center bottom;
+    }
+
+    /* ============================================================
+       BOX-6: ФИНАЛЬНЫЙ ЭКРАН
+       Все размеры логотипов, текста, QR и правого Йокими настраиваются в :root (--final-*)
+       ============================================================ */
+    .final-top-logos {
+      width: 2160px;
+      padding-top: var(--final-logos-top-pad);
+      padding-left: var(--final-logos-side-pad);
+      padding-right: var(--final-logos-right-pad);
+      height: 720px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 80px;
+      flex-shrink: 0;
+    }
+
+    /* Левый логотип («Пятёрочка») */
+    .final-logo-slot-left {
+      width: var(--logo-5ka-width);
+      height: var(--logo-5ka-height);
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    /* Правый логотип («Йокими 2») */
+    .final-logo-slot-right {
+      width: var(--logo-yokimi-width);
+      height: var(--logo-yokimi-height);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+    }
+
+    /* Центральная двухколоночная секция финала (box-6) */
+    .final-middle-columns {
+      flex: 1;
+      width: 2160px;
+      padding: 40px 120px 40px 338px;
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 50px;
+      align-items: center;
+      min-height: 0;
+    }
+
+    .final-left-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    /* Красная плашка с именем героя на финале */
+    .final-name-pill {
+      background-color: var(--yokimi-red);
+      color: #ffffff;
+      font-size: var(--final-pill-font-size);
+      font-weight: 800;
+      padding: 26px 74px;
+      border-radius: 9999px;
+      margin-bottom: 64px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Номер героя над плашкой с именем */
+    .final-hero-number {
+      font-size: var(--final-desc-font-size);
+      font-weight: 600;
+      color: #111827;
+      margin-bottom: 28px;
+    }
+
+    /* Текст описания героя на финале */
+    .final-description-text {
+      font-size: var(--final-desc-font-size);
+      font-weight: 600;
+      line-height: 1.32;
+      color: #111827;
+      margin-bottom: 86px;
+      max-width: var(--final-desc-max-width);
+    }
+
+    /* Блок QR + подпись справа от него (box-6) */
+    .final-qr-row {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+    }
+
+    .final-qr-frame {
+      width: var(--final-qr-box-size);
+      height: var(--final-qr-box-size);
+      border: 5px solid #111827;
+      border-radius: 36px;
+      padding: 24px;
+      background: #ffffff;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Пульсация QR на финале: плавно увеличивается и светится, чтобы притягивать взгляд */
+    @keyframes qrPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(229, 26, 34, 0.0); }
+      50% { transform: scale(1.07); box-shadow: 0 0 0 26px rgba(229, 26, 34, 0.18); }
+    }
+
+    #screen-final.active .final-qr-frame {
+      animation: qrPulse 1.6s ease-in-out infinite;
+    }
+
+    .final-qr-label {
+      font-size: var(--final-qr-label-size);
+      font-weight: 400;
+      line-height: 1.28;
+      color: #111827;
+      white-space: nowrap;
+    }
+
+    /* Правая колонка финала: крупный Йокими
+       Чтобы сделать Йокими больше/меньше или поднять выше —
+       меняйте --final-hero-width, --final-hero-height и --final-hero-offset-y в :root */
+    .final-right-col {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .final-hero-large {
+      width: var(--final-hero-width);
+      height: var(--final-hero-height);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: absolute;
+      top: calc(50% + var(--final-hero-offset-y));
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- СТРОГИЙ ХОЛСТ 2160 x 3840 ПИКСЕЛЕЙ -->
+  <main class="stage-2160x3840" id="stage-2160x3840">
+
+    <!-- ======================================================================
+         ЭКРАНЫ BOX-1 .. BOX-4: СТАРТ И ТАПЫ ПО КОРОБКЕ
+         ====================================================================== -->
+    <section id="screen-play" class="screen active">
+
+      <!-- 1. Верхняя полоса прогресса (скрыта на box-1, видна на box-2..box-4) -->
+      <div class="top-progress-zone">
+        <div id="charge-bar-track" class="charge-bar-track">
+          <div id="charge-bar-fill" class="charge-bar-fill"></div>
+        </div>
+      </div>
+
+      <!-- 2. Заголовок и подзаголовок -->
+      <div class="title-zone">
+        <h1 id="play-heading" class="main-heading">Кто ты из Йокими?</h1>
+        <p id="play-subheading" class="sub-heading">Тапай по коробке, чтобы открыть</p>
+      </div>
+
+      <!-- 3. Центральная сцена с коробкой -->
+      <div class="box-stage-zone">
+        <div id="box-tap-area" class="box-tap-zone">
+
+          <!-- Желтое свечение позади коробки при тапах (box-2..box-4) -->
+          <div id="box-yellow-glow" class="box-yellow-glow"></div>
+
+          <!-- Контейнер разлетающихся звездочек (box-2..box-4) -->
+          <div id="stars-layer" class="stars-layer"></div>
+
+          <!-- Тень под коробкой (рисуется кодом и стоит на месте, пока коробка качается) -->
+          <div class="box-ground-shadow"></div>
+
+          <!-- Сама закрытая коробка (картинка или видео) -->
+          <div id="box-visual-container" class="box-visual-wrap sway-loop">
+            <!-- ВСТАВИТЬ ВИДЕО (опционально): видео покачивающейся закрытой коробки -->
+            <video id="box-idle-video" class="video-slot" playsinline muted loop preload="auto"></video>
+
+            <!-- ВСТАВИТЬ КАРТИНКУ: закрытая коробка Йокими 2 (ASSETS.boxClosedImg) -->
+            <img id="box-closed-img" class="img-slot is-empty" alt="Коробка Йокими 2" />
+            <div id="box-closed-placeholder" class="img-placeholder">
+              ВСТАВИТЬ КАРТИНКУ<br/>закрытой коробки<br/>(ASSETS.boxClosedImg)
+            </div>
+          </div>
+
+          <!-- Подсказка тапа: кружок + фиолетовая рука (только на старте box-1) -->
+          <div id="tap-hand-prompt" class="tap-hand-prompt">
+            <div class="tap-circle-ring"></div>
+            <div class="tap-hand-holder">
+              <!-- ВСТАВИТЬ КАРТИНКУ: фиолетовая рука (ASSETS.handTapImg) -->
+              <img id="hand-tap-img" class="img-slot is-empty" alt="Тап" />
+              <div id="hand-tap-placeholder" class="img-placeholder">
+                Иконка руки<br/>(ASSETS.handTapImg)
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 4. Нижняя сетка силуэтов 5x3 + подпись -->
+      <div class="bottom-silhouettes-zone">
+        <div id="silhouettes-grid-play" class="silhouettes-grid"></div>
+        <p class="bottom-caption">Внутри 1 из 16 Йокими</p>
+      </div>
+
+      <!-- 5. Кнопка детского режима: коробка опускается на уровень ребёнка (вариант Е) -->
+      <div id="kid-mode-btn" class="kid-mode-btn" role="button" aria-label="Опустить коробку">
+        <svg viewBox="0 0 120 120" fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="12" y="8" width="38" height="30" rx="5" stroke-width="5" stroke-dasharray="6 5" opacity=".75"/>
+          <path d="M31 44 V58 M23 51 L31 59 L39 51" stroke-width="6"/>
+          <rect x="12" y="68" width="38" height="32" rx="5" fill="#fff" stroke="none"/>
+          <circle cx="84" cy="62" r="11" fill="#fff" stroke="none"/>
+          <path d="M72 78 h24 a6 6 0 0 1 6 6 v12 h-8 v14 h-7 v-12 h-6 v12 h-7 v-14 h-8 v-12 a6 6 0 0 1 6 -6z" fill="#fff" stroke="none"/>
+        </svg>
+      </div>
+
+    </section>
+
+
+    <!-- ======================================================================
+         ЭКРАН BOX-5: ОТКРЫТИЕ КОРОБКИ (В 2 СЛОЯ), 36 СЛОЕВ КОНФЕТТИ И ВЫПРЫГИВАНИЕ ГЕРОЯ (3 с)
+         ====================================================================== -->
+    <section id="screen-open" class="screen">
+      <div class="open-stage-zone">
+
+        <!-- Тень под открытой коробкой (рисуется кодом) -->
+        <div class="open-box-ground-shadow"></div>
+
+        <!-- СЛОЙ 1 (ЗАДНИЙ, z-index: 10): Задник открытой коробки (находится ЗА выпрыгивающей игрушкой и конфетти) -->
+        <div class="open-box-back-layer">
+          <!-- ВСТАВИТЬ КАРТИНКУ: задний слой открытой коробки (ASSETS.boxOpenBackImg) -->
+          <img id="box-open-back-img" class="img-slot is-empty" alt="Задник открытой коробки" />
+          <div id="box-open-back-placeholder" class="img-placeholder">
+            ВСТАВИТЬ КАРТИНКУ<br/>ЗАДНИКА открытой коробки<br/>(ASSETS.boxOpenBackImg)
+          </div>
+        </div>
+
+        <!-- СЛОЙ 2 (СРЕДНИЙ, z-index: 15): 36 РАЗЛЕТАЮЩИХСЯ СЛОЕВ КОНФЕТТИ ИЗ FIGMA (между задником и передней стенкой коробки) -->
+        <div id="confetti-36-stage" class="confetti-36-stage confetti-36-container"></div>
+
+        <!-- Наклонённая красная плашка «Ты – Имбри Ням» (z-index: 35) -->
+        <div id="open-tilted-badge" class="tilted-red-badge">Ты – Имбри Ням</div>
+
+        <!-- СЛОЙ 3 (СРЕДНИЙ, z-index: 20): Выпрыгивающий персонаж Йокими (между задником и передней стенкой коробки) -->
+        <div id="open-hero-container" class="open-hero-container open-hero-wrap">
+          <!-- ВСТАВИТЬ КАРТИНКУ ГЕРОЯ: подставляется автоматически из выбранного HEROES[i].imgSrc -->
+          <img id="open-hero-img" class="img-slot is-empty" alt="Выпавший Йокими" />
+          <div id="open-hero-placeholder" class="img-placeholder">
+            ВСТАВИТЬ PNG ГЕРОЯ<br/>(HEROES[i].imgSrc)
+          </div>
+        </div>
+
+        <!-- СЛОЙ 4 (ПЕРЕДНИЙ ЛИЦЕВОЙ, z-index: 30): Лицевая часть открытой коробки (перекрывает место вылета игрушки спереди) -->
+        <div class="open-box-front-layer open-box-bottom open-box-wrap">
+          <!-- ВСТАВИТЬ ВИДЕО (опционально): видео открытия коробки -->
+          <video id="box-open-video" class="video-slot" playsinline muted preload="auto"></video>
+
+          <!-- ВСТАВИТЬ КАРТИНКУ: передняя лицевая часть открытой коробки (ASSETS.boxOpenFrontImg) -->
+          <img id="box-open-img" class="img-slot is-empty" alt="Лицевая часть открытой коробки" />
+          <div id="box-open-placeholder" class="img-placeholder">
+            ВСТАВИТЬ КАРТИНКУ<br/>ЛИЦЕВОЙ части открытой коробки<br/>(ASSETS.boxOpenFrontImg)
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ======================================================================
+         ЭКРАН BOX-6: ФИНАЛ (Логотипы, Описание + QR слева, Крупный Йокими справа, Сетка внизу)
+         ====================================================================== -->
+    <section id="screen-final" class="screen">
+
+      <!-- Шапка с двумя логотипами -->
+      <div class="final-top-logos">
+        <div class="final-logo-slot-left">
+          <!-- ВСТАВИТЬ КАРТИНКУ: логотип Пятёрочки (ASSETS.logo5kaImg) -->
+          <img id="logo-5ka-img" class="img-slot is-empty" alt="Пятёрочка" />
+          <div id="logo-5ka-placeholder" class="img-placeholder">
+            Логотип «Пятёрочка» (ASSETS.logo5kaImg)
+          </div>
+        </div>
+
+        <div class="final-logo-slot-right">
+          <!-- ВСТАВИТЬ КАРТИНКУ: логотип Йокими 2 (ASSETS.logoYokimiImg) -->
+          <img id="logo-yokimi-img" class="img-slot is-empty" alt="Йокими 2" />
+          <div id="logo-yokimi-placeholder" class="img-placeholder">
+            Логотип «Йокими 2» (ASSETS.logoYokimiImg)
+          </div>
+        </div>
+      </div>
+
+      <!-- Центральная часть: слева имя + текст + QR, справа крупный Йокими -->
+      <div class="final-middle-columns">
+
+        <!-- Левая колонка -->
+        <div class="final-left-col">
+          <div id="final-hero-number" class="final-hero-number">Йокими № 07 из 16</div>
+          <div id="final-hero-pill" class="final-name-pill">Имбри Ням</div>
+
+          <p id="final-hero-desc" class="final-description-text">
+            Твой характер такой же яркий, а все вокруг заряжаются от тебя бодростью! Ты как этот Йокими — всегда на волне позитива, с тобой не соскучишься, ведь каждый день превращается в весёлое приключение.
+          </p>
+
+          <div class="final-qr-row">
+            <div class="final-qr-frame">
+              <!-- ВСТАВИТЬ КАРТИНКУ: QR-код (ASSETS.qrImg) -->
+              <img id="qr-img" class="img-slot is-empty" alt="QR-код" />
+              <div id="qr-placeholder" class="img-placeholder">
+                QR-код<br/>(ASSETS.qrImg)
+              </div>
+            </div>
+            <div class="final-qr-label">
+              Узнай, как получить<br/>своего Йокими
+            </div>
+          </div>
+        </div>
+
+        <!-- Правая колонка: крупный покачивающийся Йокими -->
+        <div class="final-right-col">
+          <div id="final-hero-large" class="final-hero-large sway-loop" title="Тапните, чтобы начать заново">
+            <!-- ВСТАВИТЬ КАРТИНКУ ГЕРОЯ: подставляется из выбранного HEROES[i].imgSrc -->
+            <img id="final-hero-img" class="img-slot is-empty" alt="Выпавший Йокими" />
+            <div id="final-hero-placeholder" class="img-placeholder">
+              ВСТАВИТЬ PNG ГЕРОЯ<br/>(HEROES[i].imgSrc)
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Нижняя сетка силуэтов на финальном экране (выпавший герой подсвечен цветной картинкой) -->
+      <div class="bottom-silhouettes-zone">
+        <div id="silhouettes-grid-final" class="silhouettes-grid"></div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <script>
+    /**
+     * ============================================================================
+     * 1. ПУТИ К ОСНОВНЫМ КАРТИНКАМ И ВИДЕО (ВСТАВЬТЕ СВОИ ФАЙЛЫ СЮДА)
+     * ============================================================================
+     */
+    const ASSETS = {
+      // Закрытая коробка (экраны box-1 .. box-4):
+      boxClosedImg: "assets/box-closed.webp",         // Например: "assets/box-closed.png"
+
+      // Открытая коробка в ДВА СЛОЯ на экране box-5 (эффект вылета игрушки изнутри коробки):
+      boxOpenBackImg: "assets/box-open-back.webp",       // СЛОЙ 1 (ЗАДНИК коробки, позади игрушки): "assets/box-open-back.png"
+      boxOpenFrontImg: "assets/box-open-front.webp",      // СЛОЙ 2 (ЛИЦЕВАЯ часть коробки, спереди игрушки): "assets/box-open-front.png"
+      boxOpenImg: "assets/box-open-front.webp",           // Запасной алиас для лицевой части (если уже использовали boxOpenImg)
+
+      // Опциональные видео коробки (если используете видео вместо PNG коробки):
+      boxIdleVideo: "",         // Например: "assets/box-idle.mp4"
+      boxOpenVideo: "",         // Например: "assets/box-open.mp4"
+
+      // Элементы интерфейса:
+      handTapImg: "assets/hand-tap.png",         // Иконка фиолетовой руки на старте: "assets/hand-tap.png"
+      starImg: "assets/star.png",            // Картинка желтой звездочки при тапах: "assets/star.png"
+      logo5kaImg: "assets/logo-5ka.png",         // Логотип Пятёрочки слева: "assets/logo-5ka.png"
+      logoYokimiImg: "assets/logo-yokimi2.png",      // Логотип Йокими 2 справа: "assets/logo-yokimi2.png"
+      qrImg: "assets/qr.png",              // Картинка QR-кода: "assets/qr.png"
+
+      // Общая картинка силуэта по умолчанию (если у каждого героя не задан свой silhouetteSrc):
+      defaultSilhouetteImg: "", // Например: "assets/silhouette-default.png"
+
+      // БЫСТРАЯ АВТО-ПОДСТАНОВКА ВСЕХ 36 КАРТИНОК КОНФЕТТИ ПО ШАБЛОНУ (необязательно):
+      // Если вы назовете файлы в папке одинаково, например "assets/confetti/confetti-1.png" ... "assets/confetti/confetti-36.png",
+      // просто укажите шаблон с {n}, например: "assets/confetti/confetti-{n}.png"
+      // Либо оставьте пустым и пропишите путь `src` каждому из 36 слоев в массиве CONFETTI_36_LAYERS ниже!
+      confettiFolderPattern: "assets/confetti/Layer-{n}.png"
+    };
+
+    /**
+     * ============================================================================
+     * 2. 36 СЛОЕВ КОНФЕТТИ ИЗ FIGMA (ЭКРАН BOX-5 — ОТКРЫТИЕ КОРОБКИ)
+     *
+     * КАК НАСТРАИВАТЬ КАЖДЫЙ ИЗ 36 СЛОЕВ:
+     * - `src`: путь к вашей PNG-картинке этого слоя из Figma (например: "img/confetti/1.png")
+     * - `w`, `h`: ширина и высота картинки этого конфетти в пикселях (увеличьте, чтобы сделать крупнее)
+     * - `tx`, `ty`: финальная точка разлёта относительно центра внутри открытой коробки (--confetti-origin-x, --confetti-origin-y):
+     *      `tx` отрицательный = летит влево от коробки/героя, положительный = летит вправо
+     *      `ty` отрицательный = летит вверх из коробки, положительный = разлетается по бокам у основания коробки
+     * - `rotStart`, `rotEnd`: начальный и конечный угол поворота в градусах
+     * - `delay`: задержка вылета в миллисекундах (создает живую волну взрыва)
+     * ============================================================================
+     */
+    const CONFETTI_36_LAYERS = [
+      // --- ЛЕВАЯ ВЕРХНЯЯ ДУГА (вылетает из-за коробки вверх-влево вокруг головы и плеча героя, слои 1..9) ---
+      { id: 1,  src: "", w: 86,  h: 86,  tx: -740, ty: -1620, rotStart: -40, rotEnd: -195, delay: 0   },
+      { id: 2,  src: "", w: 110, h: 72,  tx: -640, ty: -1480, rotStart: 20,  rotEnd: 165,  delay: 15  },
+      { id: 3,  src: "", w: 74,  h: 74,  tx: -820, ty: -1340, rotStart: 0,   rotEnd: -140, delay: 30  },
+      { id: 4,  src: "", w: 120, h: 84,  tx: -590, ty: -1260, rotStart: -25, rotEnd: 130,  delay: 45  },
+      { id: 5,  src: "", w: 68,  h: 68,  tx: -890, ty: -1160, rotStart: 15,  rotEnd: 210,  delay: 20  },
+      { id: 6,  src: "", w: 96,  h: 96,  tx: -720, ty: -1060, rotStart: -60, rotEnd: -240, delay: 55  },
+      { id: 7,  src: "", w: 130, h: 78,  tx: -570, ty: -960,  rotStart: 35,  rotEnd: 175,  delay: 10  },
+      { id: 8,  src: "", w: 80,  h: 80,  tx: -860, ty: -880,  rotStart: -15, rotEnd: -160, delay: 70  },
+      { id: 9,  src: "", w: 105, h: 66,  tx: -680, ty: -780,  rotStart: 45,  rotEnd: 220,  delay: 35  },
+
+      // --- ЛЕВАЯ БОКОВАЯ ДУГА (вылетает из-за коробки влево вбок вдоль клапанов и стенок коробки, слои 10..18) ---
+      { id: 10, src: "", w: 92,  h: 92,  tx: -920, ty: -660,  rotStart: -30, rotEnd: -185, delay: 25  },
+      { id: 11, src: "", w: 118, h: 76,  tx: -760, ty: -560,  rotStart: 10,  rotEnd: 145,  delay: 60  },
+      { id: 12, src: "", w: 64,  h: 64,  tx: -630, ty: -460,  rotStart: -45, rotEnd: -190, delay: 15  },
+      { id: 13, src: "", w: 104, h: 88,  tx: -890, ty: -360,  rotStart: 25,  rotEnd: 170,  delay: 80  },
+      { id: 14, src: "", w: 78,  h: 78,  tx: -730, ty: -240,  rotStart: -10, rotEnd: -135, delay: 40  },
+      { id: 15, src: "", w: 124, h: 74,  tx: -850, ty: -110,  rotStart: 50,  rotEnd: 230,  delay: 50  },
+      { id: 16, src: "", w: 70,  h: 70,  tx: -680, ty: 20,    rotStart: -20, rotEnd: -150, delay: 90  },
+      { id: 17, src: "", w: 98,  h: 98,  tx: -810, ty: 160,   rotStart: 30,  rotEnd: 195,  delay: 65  },
+      { id: 18, src: "", w: 84,  h: 64,  tx: -660, ty: 300,   rotStart: -35, rotEnd: -175, delay: 105 },
+
+      // --- ПРАВАЯ ВЕРХНЯЯ ДУГА (вылетает из-за коробки вверх-вправо под плашкой «Ты – ...», слои 19..27) ---
+      { id: 19, src: "", w: 90,  h: 90,  tx: 730,  ty: -1580, rotStart: 30,  rotEnd: 190,  delay: 5   },
+      { id: 20, src: "", w: 116, h: 74,  tx: 620,  ty: -1440, rotStart: -25, rotEnd: -165, delay: 20  },
+      { id: 21, src: "", w: 72,  h: 72,  tx: 840,  ty: -1310, rotStart: 15,  rotEnd: 155,  delay: 35  },
+      { id: 22, src: "", w: 126, h: 82,  tx: 590,  ty: -1200, rotStart: -40, rotEnd: -210, delay: 50  },
+      { id: 23, src: "", w: 68,  h: 68,  tx: 900,  ty: -1100, rotStart: 20,  rotEnd: 180,  delay: 15  },
+      { id: 24, src: "", w: 100, h: 100, tx: 740,  ty: -1000, rotStart: -50, rotEnd: -225, delay: 60  },
+      { id: 25, src: "", w: 122, h: 76,  tx: 580,  ty: -900,  rotStart: 40,  rotEnd: 170,  delay: 25  },
+      { id: 26, src: "", w: 82,  h: 82,  tx: 870,  ty: -820,  rotStart: -15, rotEnd: -145, delay: 75  },
+      { id: 27, src: "", w: 108, h: 70,  tx: 690,  ty: -720,  rotStart: 35,  rotEnd: 205,  delay: 40  },
+
+      // --- ПРАВАЯ БОКОВАЯ ДУГА (вылетает из-за коробки вправо вбок вдоль клапанов и стенок коробки, слои 28..36) ---
+      { id: 28, src: "", w: 94,  h: 94,  tx: 930,  ty: -620,  rotStart: 25,  rotEnd: 185,  delay: 30  },
+      { id: 29, src: "", w: 114, h: 74,  tx: 760,  ty: -520,  rotStart: -20, rotEnd: -155, delay: 55  },
+      { id: 30, src: "", w: 66,  h: 66,  tx: 640,  ty: -420,  rotStart: 45,  rotEnd: 200,  delay: 20  },
+      { id: 31, src: "", w: 106, h: 86,  tx: 890,  ty: -320,  rotStart: -30, rotEnd: -175, delay: 85  },
+      { id: 32, src: "", w: 76,  h: 76,  tx: 730,  ty: -200,  rotStart: 15,  rotEnd: 140,  delay: 45  },
+      { id: 33, src: "", w: 120, h: 72,  tx: 860,  ty: -80,   rotStart: -45, rotEnd: -220, delay: 65  },
+      { id: 34, src: "", w: 72,  h: 72,  tx: 680,  ty: 50,    rotStart: 20,  rotEnd: 160,  delay: 95  },
+      { id: 35, src: "", w: 96,  h: 96,  tx: 820,  ty: 190,   rotStart: -25, rotEnd: -190, delay: 70  },
+      { id: 36, src: "", w: 88,  h: 66,  tx: 660,  ty: 330,   rotStart: 35,  rotEnd: 175,  delay: 110 }
+    ];
+
+    /**
+     * ============================================================================
+     * 3. СПИСОК ВСЕХ 16 ГЕРОЕВ ЙОКИМИ
+     * Для каждого героя укажите:
+     * - `imgSrc`: путь к цветному PNG героя с брелоком
+     * - `silhouetteSrc`: путь к фиолетовому силуэту этого героя для нижней сетки
+     * ============================================================================
+     */
+    const HEROES = [
+      { id: '01', name: 'Коззи', imgSrc: 'assets/heroes/kozzi.webp', fitX: [0.120, 0.871], silhouetteSrc: 'assets/silhouettes/kozzi.webp', desc: 'Ты тёплый и мягкий, как кудрявая шубка Коззи. Где ты, там звенит колокольчик и всем сразу становится спокойнее.' },
+      { id: '02', name: 'Снежа', imgSrc: 'assets/heroes/snezha.webp', fitX: [0.071, 0.928], silhouetteSrc: 'assets/silhouettes/snezha.webp', desc: 'Ты нежный и немного сказочный, как Снежа в кокошнике со снежинками. Рядом с тобой даже мороз кажется добрым.' },
+      { id: '03', name: 'Кристи', imgSrc: 'assets/heroes/kristi.webp', fitX: [0.078, 0.958], silhouetteSrc: 'assets/silhouettes/kristi.webp', desc: 'Ты всегда в центре праздника, как ёлка в гирлянде. Смотришь серьёзно, но звезда на макушке тебя выдаёт: новогоднее настроение здесь делаешь ты.' },
+      { id: '04', name: 'Апель Син', imgSrc: 'assets/heroes/apelsin.webp', fitX: [0.037, 0.966], silhouetteSrc: 'assets/silhouettes/apelsin.webp', desc: 'Ты яркий и солнечный, как спелый апельсин. Заходишь за мандаринами, а выходишь с подарками для всех.' },
+      { id: '05', name: 'Уайти Вай', imgSrc: 'assets/heroes/whity.webp', fitX: [0.136, 0.872], silhouetteSrc: 'assets/silhouettes/whity.webp', desc: 'Ты улыбаешься так, что глаза превращаются в щёлочки. Как белый мишка в красном шарфе, ты греешь всех вокруг.' },
+      { id: '06', name: 'Снэджи', imgSrc: 'assets/heroes/snedzhi.webp', fitX: [0.105, 0.895], silhouetteSrc: 'assets/silhouettes/snedzhi.webp', desc: 'Ты любопытный и не сидишь без дела, как снеговик Снэджи с метлой. Пока все спят, ты уже расчистил двор и позвал друзей играть в снежки.' },
+      { id: '07', name: 'Имбри Ням', imgSrc: 'assets/heroes/imbri.webp', fitX: [0.126, 0.928], silhouetteSrc: 'assets/silhouettes/imbri.webp', desc: 'Ты сладкий и немного удивлённый, как пряничный Имбри Ням с красным бантиком. С тобой любое чаепитие становится праздником.' },
+      { id: '08', name: 'Деда Фрост', imgSrc: 'assets/heroes/dedafrost.webp', fitX: [0.043, 0.959], silhouetteSrc: 'assets/silhouettes/dedafrost.webp', desc: 'Ты щедрый и весёлый, как Деда Фрост с белой бородой и волшебным посохом. Дарить подарки ты любишь даже больше, чем получать.' },
+      { id: '09', name: 'Луи Ски', imgSrc: 'assets/heroes/luiski.webp', fitX: [0.142, 0.859], silhouetteSrc: 'assets/silhouettes/luiski.webp', desc: 'Ты непоседа и любишь скорость, как зайка Луи Ски с лыжами. Первый снег для тебя значит одно: пора на горку!' },
+      { id: '10', name: 'Зожжи', imgSrc: 'assets/heroes/zozhzhi.webp', fitX: [0.102, 0.916], silhouetteSrc: 'assets/silhouettes/zozhzhi.webp', desc: 'Ты бодрый и любишь всё полезное, как зелёный Зожжи. Один глаз хитро прищурен, значит, ты уже придумал, куда всех позвать на прогулку.' },
+      { id: '11', name: 'Спотти', imgSrc: 'assets/heroes/spotti.webp', fitX: [0.148, 0.866], silhouetteSrc: 'assets/silhouettes/spotti.webp', desc: 'Тебя невозможно не заметить, как пятнистого Спотти с фиолетовым чубом. Ты улыбаешься во все зубы, и все вокруг смеются вместе с тобой.' },
+      { id: '12', name: 'Хоки Ови', imgSrc: 'assets/heroes/hokiovi.webp', fitX: [0.122, 0.902], silhouetteSrc: 'assets/silhouettes/hokiovi.webp', desc: 'Ты смелый и любишь побеждать, как хоккеист Хоки Ови с клюшкой. По твоей улыбке ясно: шайба будет твоей.' },
+      { id: '13', name: 'Хип Син', imgSrc: 'assets/heroes/hipsin.webp', fitX: [0.083, 0.900], silhouetteSrc: 'assets/silhouettes/hipsin.webp', desc: 'У тебя свой стиль, как у Хип Сина в синей кепке. Ты подмигиваешь и всегда знаешь, какой трек поставить.' },
+      { id: '14', name: 'Пати Рик', imgSrc: 'assets/heroes/patirik.webp', fitX: [0.146, 0.870], silhouetteSrc: 'assets/silhouettes/patirik.webp', desc: 'У тебя звёзды в глазах и футболка в горошек, как у Пати Рика. Где ты, там вечеринка, даже если сегодня обычный вторник.' },
+      { id: '15', name: 'Ути Юти', imgSrc: 'assets/heroes/utiyuti.webp', fitX: [0.114, 0.886], silhouetteSrc: 'assets/silhouettes/utiyuti.webp', desc: 'Ты ценишь уют, как Ути Юти в клетчатом пледе и с кружкой в лапах. С тобой хорошо пить какао и смотреть, как идёт снег.' },
+      { id: '16', name: 'Тоу Лян', imgSrc: 'assets/heroes/toulyan.webp', fitX: [0.104, 0.906], silhouetteSrc: 'assets/silhouettes/toulyan.webp', desc: 'Ты спокойный и невозмутимый, как Тоу Лян в ушанке и тельняшке. С виду серьёзный, но стоит взять балалайку, и все пускаются в пляс.' }
+    ];
+
+    /**
+     * ============================================================================
+     * 4. НАСТРОЙКИ МЕХАНИКИ, МАСШТАБА 2160x3840 И РАЗЛЁТА КОНФЕТТИ
+     * ============================================================================
+     */
+    const CONFIG = {
+      // Если true — на маленьком мониторе при разработке холст 2160x3840 аккуратно вписывается в окно,
+      // а на реальном 4K-экране (2160x3840) масштаб равен ровно 1.0 (пиксель-в-пиксель).
+      // Поставьте false, если нужно отключить авто-вписывание на маленьких экранах.
+      FIT_PREVIEW_TO_WINDOW: true,
+
+      tapAddPercent: 15,          // Каждый тап добавляет +15% к шкале
+      decayPerSecond: 30,         // Шкала убывает на 30% в секунду
+      autoOpenSeconds: 12,        // Через 12 с от старта коробка открывается сама
+      openScreenDurationMs: 4000, // Длительность экрана открытия (box-5) — 4 секунды
+      autoRestartFinalSeconds: 0, // Автовозврат с финала на старт (0 — только по тапу на героя)
+      allowRestartOnFinal: false, // Клиентская сборка: финал с QR остаётся до автовыхода плеера, перезапуска по тапу нет
+
+      finalHeroBaseSize: 1380,         // Размер картинки героя на финале (холст картинки квадратный)
+      finalHeroMaxVisibleWidth: 1010,  // Максимальная ширина видимой части героя (широких, как Снежа, уменьшаем)
+      finalHeroAnchorX: 1110,          // Где начинается видимая часть героя слева, px от левого края экрана (справа от текста)
+
+      // Покачивание игрушки после выпрыгивания на экране открытия (box-5):
+      // true — после выпрыгивания плавно покачивается, false — выпрыгивает и замирает на месте
+      enableOpenScreenHeroSway: true,
+
+      // Множители для 36 слоев конфетти (можно менять прямо здесь):
+      confettiSpreadScale: 0.8,      // Ширина разлёта 36 конфетти (1.2 = разлетаются шире, 0.8 = кучнее)
+      confettiSizeScale: 1.0,        // Размер всех 36 конфетти (1.3 = все на 30% больше, 0.8 = меньше)
+      enableConfettiAliveAnim: true, // Живая плавающая анимация конфетти на своих местах после вылета
+      confettiAliveIntensity: 1.0,   // Сила покачивания/парения конфетти на местах (1.0 = стандарт, 1.5 = сильнее)
+      showConfettiLayerNumbers: false // Поставьте true, если хотите видеть номера #1..#36 на цветных заглушках конфетти
+    };
+
+    const state = {
+      phase: 'start', // 'start' (box-1), 'tapping' (box-2..box-4), 'open' (box-5), 'final' (box-6)
+      charge: 0,
+      peakCharge: 0,
+      selectedHeroIndex: 6, // Имбри Ням по умолчанию
+      launchTime: 0,
+      lastFrameTime: 0,
+      lastTapTime: 0,
+      rafId: null,
+      openTimerId: null,
+      restartTimerId: null,
+      kidMode: false // Детский режим: коробка внизу, силуэты наверху (и так же на финале)
+    };
+
+    // DOM-элементы
+    const stageEl = document.getElementById('stage-2160x3840');
+    const screenPlay = document.getElementById('screen-play');
+    const screenOpen = document.getElementById('screen-open');
+    const screenFinal = document.getElementById('screen-final');
+
+    const chargeBarTrack = document.getElementById('charge-bar-track');
+    const chargeBarFill = document.getElementById('charge-bar-fill');
+    const playHeading = document.getElementById('play-heading');
+    const playSubheading = document.getElementById('play-subheading');
+
+    const boxTapArea = document.getElementById('box-tap-area');
+    const boxVisualContainer = document.getElementById('box-visual-container');
+    const boxYellowGlow = document.getElementById('box-yellow-glow');
+    const starsLayer = document.getElementById('stars-layer');
+    const tapHandPrompt = document.getElementById('tap-hand-prompt');
+
+    const silhouettesGridPlay = document.getElementById('silhouettes-grid-play');
+    const silhouettesGridFinal = document.getElementById('silhouettes-grid-final');
+
+    const confetti36Stage = document.getElementById('confetti-36-stage');
+    const openTiltedBadge = document.getElementById('open-tilted-badge');
+    const openHeroContainer = document.getElementById('open-hero-container');
+    const finalHeroPill = document.getElementById('final-hero-pill');
+    const finalHeroDesc = document.getElementById('final-hero-desc');
+    const finalHeroNumber = document.getElementById('final-hero-number');
+    const finalHeroLarge = document.getElementById('final-hero-large');
+
+    /**
+     * Масштабирует строгий холст 2160x3840 под размер окна браузера (если включен CONFIG.FIT_PREVIEW_TO_WINDOW).
+     * На реальном вертикальном 4K-экране (2160x3840) масштаб равен ровно 1.
+     */
+    function applyStrict2160x3840Scale() {
+      if (!stageEl) return;
+      if (!CONFIG.FIT_PREVIEW_TO_WINDOW) {
+        stageEl.style.transform = 'translate(-50%, -50%)';
+        return;
+      }
+      const scaleX = window.innerWidth / 2160;
+      const scaleY = window.innerHeight / 3840;
+      const scale = Math.min(scaleX, scaleY);
+      stageEl.style.transform = `translate(-50%, -50%) scale(${scale})`;
+    }
+
+    /**
+     * Привязка картинки к слоту <img> и автоматическое скрытие заглушки при успешной загрузке
+     */
+    function bindImageSlot(imgId, placeholderId, src) {
+      const imgEl = document.getElementById(imgId);
+      const placeholderEl = document.getElementById(placeholderId);
+      if (!imgEl || !placeholderEl) return;
+
+      imgEl.onload = null;
+      imgEl.onerror = null;
+
+      if (src && src.trim() !== '') {
+        const cleanSrc = src.trim();
+        // Сразу скрываем старый кадр и заглушку до декодирования новой картинки,
+        // чтобы при повторном открытии никогда не мелькал предыдущий персонаж
+        imgEl.classList.add('is-empty');
+        placeholderEl.classList.add('hidden');
+
+        imgEl.onload = () => {
+          imgEl.classList.remove('is-empty');
+          placeholderEl.classList.add('hidden');
+        };
+        imgEl.onerror = () => {
+          imgEl.classList.add('is-empty');
+          placeholderEl.classList.remove('hidden');
+        };
+
+        imgEl.src = cleanSrc;
+
+        // Если картинка уже в кэше браузера — показываем мгновенно в этом же кадре
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          imgEl.classList.remove('is-empty');
+          placeholderEl.classList.add('hidden');
+        }
+      } else {
+        imgEl.removeAttribute('src');
+        imgEl.classList.add('is-empty');
+        placeholderEl.classList.remove('hidden');
+      }
+    }
+
+    /**
+     * Предварительная загрузка и декодирование всех картинок героев и конфетти в память браузера,
+     * чтобы при первом открытии коробки после перезагрузки страницы картинка появлялась с 1-го кадра.
+     */
+    const PRELOADED_IMAGES_CACHE = [];
+    function preloadAllImages() {
+      const urls = new Set();
+
+      [
+        ASSETS.boxClosedImg,
+        ASSETS.boxOpenBackImg,
+        ASSETS.boxOpenFrontImg,
+        ASSETS.boxOpenImg,
+        ASSETS.handTapImg,
+        ASSETS.starImg,
+        ASSETS.logo5kaImg,
+        ASSETS.logoYokimiImg,
+        ASSETS.qrImg,
+        ASSETS.defaultSilhouetteImg
+      ].forEach((u) => {
+        if (u && u.trim()) urls.add(u.trim());
+      });
+
+      HEROES.forEach((h) => {
+        if (h.imgSrc && h.imgSrc.trim()) urls.add(h.imgSrc.trim());
+        if (h.silhouetteSrc && h.silhouetteSrc.trim()) urls.add(h.silhouetteSrc.trim());
+      });
+
+      CONFETTI_36_LAYERS.forEach((layer) => {
+        let resolvedSrc = layer.src && layer.src.trim() !== '' ? layer.src.trim() : '';
+        if (!resolvedSrc && ASSETS.confettiFolderPattern && ASSETS.confettiFolderPattern.trim() !== '') {
+          resolvedSrc = ASSETS.confettiFolderPattern.replace('{n}', String(layer.id));
+        }
+        if (resolvedSrc) urls.add(resolvedSrc);
+      });
+
+      urls.forEach((url) => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = url;
+        if (typeof img.decode === 'function') {
+          img.decode().catch(() => {});
+        }
+        PRELOADED_IMAGES_CACHE.push(img);
+      });
+    }
+
+    /**
+     * Заранее подготавливает DOM-элементы выпавшего героя (ещё на этапе старта box-1),
+     * чтобы к моменту перехода на box-5 и box-6 нужная картинка уже стояла в <img> и была декодирована.
+     */
+    function prepareSelectedHeroDOM() {
+      const hero = HEROES[state.selectedHeroIndex];
+      if (!hero) return;
+      const heroTitle = hero.nameRu || hero.name;
+
+      openTiltedBadge.textContent = `Ты — ${heroTitle}`;
+      finalHeroPill.textContent = heroTitle;
+      finalHeroDesc.textContent = hero.desc;
+      finalHeroNumber.textContent = `Йокими № ${hero.id} из ${HEROES.length}`;
+
+      document.getElementById('open-hero-placeholder').innerHTML =
+        `ВСТАВИТЬ PNG ГЕРОЯ<br/>«${heroTitle}»<br/>(HEROES[${state.selectedHeroIndex}].imgSrc)`;
+      document.getElementById('final-hero-placeholder').innerHTML =
+        `ВСТАВИТЬ PNG ГЕРОЯ<br/>«${heroTitle}»<br/>(HEROES[${state.selectedHeroIndex}].imgSrc)`;
+
+      fitFinalHero(hero);
+
+      bindImageSlot('open-hero-img', 'open-hero-placeholder', hero.imgSrc);
+      bindImageSlot('final-hero-img', 'final-hero-placeholder', hero.imgSrc);
+    }
+
+    /**
+     * Вписывает героя на финале: видимая часть не шире CONFIG.finalHeroMaxVisibleWidth
+     * и стоит по центру правой колонки, чтобы широкие герои (Снежа, Апель Син) не заходили на текст и QR
+     */
+    function fitFinalHero(hero) {
+      const base = CONFIG.finalHeroBaseSize;
+      const [l, r] = hero.fitX || [0.1, 0.9];
+      const size = Math.min(base, CONFIG.finalHeroMaxVisibleWidth / (r - l));
+      // Видимая левая кромка игрушки встаёт на CONFIG.finalHeroAnchorX (px от левого края экрана), рядом с текстом
+      const colLeft = finalHeroLarge.parentElement.offsetLeft;
+      const left = CONFIG.finalHeroAnchorX - colLeft - l * size;
+      finalHeroLarge.style.width = `${Math.round(size)}px`;
+      finalHeroLarge.style.height = `${Math.round(size)}px`;
+      finalHeroLarge.style.left = `${Math.round(left)}px`;
+      finalHeroLarge.style.marginTop = `${Math.round(-size / 2)}px`;
+    }
+
+    /**
+     * Привязка опционального видео к слоту <video>
+     */
+    function bindVideoSlot(videoId, imgId, placeholderId, videoSrc) {
+      const videoEl = document.getElementById(videoId);
+      const imgEl = document.getElementById(imgId);
+      const placeholderEl = document.getElementById(placeholderId);
+      if (!videoEl) return;
+
+      if (videoSrc && videoSrc.trim() !== '') {
+        videoEl.src = videoSrc.trim();
+        videoEl.onloadeddata = () => {
+          videoEl.classList.add('loaded');
+          if (imgEl) imgEl.classList.add('is-empty');
+          if (placeholderEl) placeholderEl.classList.add('hidden');
+          if (videoEl.loop) videoEl.play().catch(() => {});
+        };
+      } else {
+        videoEl.classList.remove('loaded');
+      }
+    }
+
+    /**
+     * Инициализация всех статических картинок и видео из объекта ASSETS
+     */
+    function initStaticAssets() {
+      const frontBoxSrc = (ASSETS.boxOpenFrontImg && ASSETS.boxOpenFrontImg.trim() !== '')
+        ? ASSETS.boxOpenFrontImg
+        : ASSETS.boxOpenImg;
+
+      bindImageSlot('box-closed-img', 'box-closed-placeholder', ASSETS.boxClosedImg);
+      bindImageSlot('box-open-back-img', 'box-open-back-placeholder', ASSETS.boxOpenBackImg);
+      bindImageSlot('box-open-img', 'box-open-placeholder', frontBoxSrc);
+      bindImageSlot('hand-tap-img', 'hand-tap-placeholder', ASSETS.handTapImg);
+      bindImageSlot('logo-5ka-img', 'logo-5ka-placeholder', ASSETS.logo5kaImg);
+      bindImageSlot('logo-yokimi-img', 'logo-yokimi-placeholder', ASSETS.logoYokimiImg);
+      bindImageSlot('qr-img', 'qr-placeholder', ASSETS.qrImg);
+
+      bindVideoSlot('box-idle-video', 'box-closed-img', 'box-closed-placeholder', ASSETS.boxIdleVideo);
+      bindVideoSlot('box-open-video', 'box-open-img', 'box-open-placeholder', ASSETS.boxOpenVideo);
+    }
+
+    /**
+     * Создание и запуск разлёта всех 36 слоев конфетти из Figma на экране box-5.
+     * Конфетти вылетают между задником и лицевой стенкой коробки, а на своих местах
+     * плавно парят и покачиваются без рывков.
+     */
+    function triggerConfetti36Burst() {
+      confetti36Stage.innerHTML = '';
+      document.documentElement.style.setProperty('--confetti-global-scale', String(CONFIG.confettiSizeScale));
+
+      const fallbackColors = ['#E51A22', '#FFC700', '#16A34A', '#F97316', '#DFA4FF', '#FDE68A'];
+      const fallbackRadii = ['50%', '16px', '38px 12px 38px 12px', '12px 40px 12px 40px'];
+      const intensity = CONFIG.confettiAliveIntensity || 1.0;
+
+      CONFETTI_36_LAYERS.forEach((layer, idx) => {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece-36';
+        piece.dataset.layerId = String(layer.id);
+
+        const finalTx = Math.round(layer.tx * CONFIG.confettiSpreadScale);
+        const finalTy = Math.round(layer.ty * CONFIG.confettiSpreadScale);
+
+        piece.style.setProperty('--w', `${layer.w}px`);
+        piece.style.setProperty('--h', `${layer.h}px`);
+        piece.style.setProperty('--tx', `${finalTx}px`);
+        piece.style.setProperty('--ty', `${finalTy}px`);
+        piece.style.setProperty('--rot-start', `${layer.rotStart || 0}deg`);
+        piece.style.setProperty('--rot-end', `${layer.rotEnd || 180}deg`);
+        piece.style.setProperty('--delay', `${layer.delay || 0}ms`);
+        piece.style.setProperty('--dur', `${layer.duration || 920}ms`);
+        piece.style.setProperty('--layer-scale', String(layer.scale || 1));
+
+        // Внутренняя обёртка для бесшовной живой анимации парения на месте
+        const inner = document.createElement('div');
+        inner.className = 'confetti-piece-inner';
+        if (CONFIG.enableConfettiAliveAnim) {
+          const dirX = idx % 2 === 0 ? 1 : -1;
+          const dirY = idx % 3 === 0 ? 1 : -1;
+          const floatX = Math.round((10 + (idx % 5) * 4) * dirX * intensity);
+          const floatY = Math.round((12 + (idx % 4) * 5) * dirY * intensity);
+          const floatRot = Math.round((8 + (idx % 6) * 3) * dirX * intensity);
+          const floatDur = (2.0 + (idx % 7) * 0.25).toFixed(2) + 's';
+          const floatDelay = ((layer.delay || 0) + (idx % 5) * 110) + 'ms';
+
+          inner.style.setProperty('--float-x', `${floatX}px`);
+          inner.style.setProperty('--float-y', `${floatY}px`);
+          inner.style.setProperty('--float-rot', `${floatRot}deg`);
+          inner.style.setProperty('--float-dur', floatDur);
+          inner.style.setProperty('--float-delay', floatDelay);
+          inner.classList.add('alive-active');
+        }
+
+        // Определяем путь к картинке: либо индивидуальный layer.src, либо по шаблону ASSETS.confettiFolderPattern
+        let resolvedSrc = layer.src && layer.src.trim() !== '' ? layer.src.trim() : '';
+        if (!resolvedSrc && ASSETS.confettiFolderPattern && ASSETS.confettiFolderPattern.trim() !== '') {
+          resolvedSrc = ASSETS.confettiFolderPattern.replace('{n}', String(layer.id));
+        }
+
+        const fallbackEl = document.createElement('div');
+        fallbackEl.className = 'confetti-layer-fallback';
+        fallbackEl.style.setProperty('--fallback-bg', fallbackColors[idx % fallbackColors.length]);
+        fallbackEl.style.setProperty('--fallback-radius', fallbackRadii[idx % fallbackRadii.length]);
+        if (CONFIG.showConfettiLayerNumbers) {
+          fallbackEl.textContent = `#${layer.id}`;
+        }
+
+        if (resolvedSrc) {
+          const img = document.createElement('img');
+          img.className = 'confetti-layer-img is-empty';
+          img.alt = `Confetti ${layer.id}`;
+          img.onload = () => {
+            img.classList.remove('is-empty');
+            fallbackEl.classList.add('hidden');
+          };
+          img.src = resolvedSrc;
+          if (img.complete && img.naturalWidth > 0) {
+            img.classList.remove('is-empty');
+            fallbackEl.classList.add('hidden');
+          }
+          inner.appendChild(img);
+        }
+
+        inner.appendChild(fallbackEl);
+        piece.appendChild(inner);
+        confetti36Stage.appendChild(piece);
+
+        // Запускаем анимацию разлёта
+        requestAnimationFrame(() => {
+          piece.classList.add('burst-active');
+        });
+      });
+    }
+
+    /**
+     * Рендер нижней сетки силуэтов (на box-1..box-4 все сиреневые, на box-6 выпавший герой цветной)
+     */
+    function renderSilhouettesGrid(containerEl, highlightHeroIndex = -1) {
+      containerEl.innerHTML = '';
+
+      // Сетка 8x2: все 16 героев по порядку номеров на коробке
+      const gridSlots = HEROES;
+
+      gridSlots.forEach((hero) => {
+        const cell = document.createElement('div');
+        const isWonHero = highlightHeroIndex >= 0 && HEROES[highlightHeroIndex] && hero.id === HEROES[highlightHeroIndex].id;
+        cell.className = 'silhouette-cell' + (isWonHero ? ' is-won' : '');
+
+        const targetSrc = isWonHero
+          ? (hero.imgSrc || hero.silhouetteSrc || ASSETS.defaultSilhouetteImg)
+          : (hero.silhouetteSrc || ASSETS.defaultSilhouetteImg);
+
+        const img = document.createElement('img');
+        img.className = 'img-slot is-empty';
+        img.alt = hero.nameRu || hero.name;
+
+        const fallback = document.createElement('div');
+        fallback.className = 'silhouette-fallback';
+        fallback.textContent = hero.id;
+
+        if (targetSrc && targetSrc.trim() !== '') {
+          img.onload = () => {
+            img.classList.remove('is-empty');
+            fallback.classList.add('hidden');
+          };
+          img.src = targetSrc;
+          if (img.complete && img.naturalWidth > 0) {
+            img.classList.remove('is-empty');
+            fallback.classList.add('hidden');
+          }
+        }
+
+        cell.appendChild(img);
+        cell.appendChild(fallback);
+        containerEl.appendChild(cell);
+      });
+    }
+
+    /**
+     * Случайный выбор одного из героев с равным шансом
+     */
+    function pickRandomHero() {
+      state.selectedHeroIndex = Math.floor(Math.random() * HEROES.length);
+      return HEROES[state.selectedHeroIndex];
+    }
+
+    /**
+     * Вылет звездочек вокруг коробки при каждом тапе в координатах 2160x3840 (box-2 .. box-4)
+     */
+    function spawnStarsBurst() {
+      const boxW = boxTapArea.offsetWidth;
+      const boxH = boxTapArea.offsetHeight;
+      // Слой звёзд выходит за зону тапа на 220 px с каждой стороны, поэтому центр смещаем на эти 220 px
+      const layerInset = (starsLayer.offsetWidth - boxW) / 2;
+      // В начале по 2–3 звезды на тап, ближе к открытию до 14
+      const count = 2 + Math.round(Math.pow(state.charge / 100, 1.5) * 12);
+
+      const startAngle = Math.random() * Math.PI * 2;
+      for (let i = 0; i < count; i++) {
+        const starWrap = document.createElement('div');
+        starWrap.className = 'star-particle';
+
+        // Звёзды распределяем по кругу равномерно (со случайным сдвигом), чтобы их было поровну слева и справа
+        const angle = startAngle + (i / count) * Math.PI * 2 + (Math.random() - 0.5) * (Math.PI / count);
+        const startRadius = boxW * (0.26 + Math.random() * 0.16);
+        const travelDist = boxW * (0.14 + Math.random() * 0.22);
+
+        const startX = layerInset + boxW / 2 + Math.cos(angle) * startRadius;
+        const startY = layerInset + boxH / 2 + Math.sin(angle) * startRadius;
+
+        const dx = Math.cos(angle) * travelDist + 'px';
+        const dy = Math.sin(angle) * travelDist + 'px';
+        const rot = (Math.random() * 140 - 70) + 'deg';
+        const sc = (0.65 + Math.random() * 0.65).toFixed(2);
+
+        starWrap.style.left = `${startX}px`;
+        starWrap.style.top = `${startY}px`;
+        starWrap.style.setProperty('--dx', dx);
+        starWrap.style.setProperty('--dy', dy);
+        starWrap.style.setProperty('--rot', rot);
+        starWrap.style.setProperty('--sc', sc);
+
+        if (ASSETS.starImg && ASSETS.starImg.trim() !== '') {
+          const img = document.createElement('img');
+          img.src = ASSETS.starImg;
+          img.className = 'img-slot';
+          img.alt = '';
+          starWrap.appendChild(img);
+        } else {
+          const cssStar = document.createElement('div');
+          cssStar.className = 'star-css-fallback';
+          starWrap.appendChild(cssStar);
+        }
+
+        starsLayer.appendChild(starWrap);
+        setTimeout(() => starWrap.remove(), 850);
+      }
+    }
+
+    /**
+     * Обновление заголовка на экранах тапов:
+     * box-2: «Тапай!» -> box-3: «Быстрее!» -> box-4: «Почти!»
+     */
+    function updateTappingTitle() {
+      if (state.phase !== 'tapping') return;
+
+      let nextHeading = 'Тапай!';
+      if (state.charge >= 68) {
+        nextHeading = 'Почти!';
+      } else if (state.charge >= 30 || state.charge < state.peakCharge - 6) {
+        nextHeading = 'Быстрее!';
+      }
+
+      if (playHeading.textContent !== nextHeading) {
+        playHeading.textContent = nextHeading;
+        playHeading.classList.remove('pop');
+        void playHeading.offsetWidth;
+        playHeading.classList.add('pop');
+      }
+    }
+
+    /**
+     * Главный цикл: таймер 12 секунд, убывание шкалы (-30%/с), тряска и свечение коробки
+     */
+    function gameLoop(timestamp) {
+      if (!state.lastFrameTime) state.lastFrameTime = timestamp;
+      const dt = (timestamp - state.lastFrameTime) / 1000;
+      state.lastFrameTime = timestamp;
+
+      if (state.phase === 'start' || state.phase === 'tapping') {
+        const elapsed = (timestamp - state.launchTime) / 1000;
+        if (elapsed >= CONFIG.autoOpenSeconds) {
+          setPhase('open');
+          return;
+        }
+
+        if (state.phase === 'tapping') {
+          state.charge = Math.max(0, state.charge - CONFIG.decayPerSecond * dt);
+          chargeBarFill.style.width = `${state.charge}%`;
+
+          updateTappingTitle();
+
+          const ratio = Math.max(0.12, state.charge / 100);
+          const baseTilt = -7 * ratio;
+          const jitterRot = (Math.random() - 0.5) * 2 * (2 + ratio * 9);
+          const jitterX = (Math.random() - 0.5) * 2 * (ratio * 16);
+          const jitterY = (Math.random() - 0.5) * 2 * (ratio * 16);
+
+          boxVisualContainer.style.transform = `translate(${jitterX.toFixed(1)}px, ${jitterY.toFixed(1)}px) rotate(${(baseTilt + jitterRot).toFixed(1)}deg)`;
+
+          boxYellowGlow.style.opacity = Math.min(1, 0.25 + ratio * 0.75).toFixed(2);
+          boxYellowGlow.style.transform = `scale(${(0.78 + ratio * 0.36).toFixed(2)})`;
+        }
+      }
+
+      state.rafId = requestAnimationFrame(gameLoop);
+    }
+
+    /**
+     * Обработка тапа по коробке
+     */
+    function handleBoxTap(e) {
+      if (state.phase !== 'start' && state.phase !== 'tapping') return;
+      if (e && e.isPrimary === false) return;
+
+      const now = performance.now();
+      if (now - state.lastTapTime < 45) return;
+      state.lastTapTime = now;
+
+      if (state.phase === 'start') {
+        setPhase('tapping');
+      }
+
+      state.charge = Math.min(100, state.charge + CONFIG.tapAddPercent);
+      if (state.charge > state.peakCharge) {
+        state.peakCharge = state.charge;
+      }
+
+      chargeBarFill.style.width = `${state.charge}%`;
+      updateTappingTitle();
+      spawnStarsBurst();
+
+      if (state.charge >= 100) {
+        setPhase('open');
+      }
+    }
+
+    /**
+     * Переключение стадий интерактива:
+     * 'start' (box-1) -> 'tapping' (box-2..4) -> 'open' (box-5) -> 'final' (box-6)
+     */
+    function setPhase(nextPhase, pickNewHero = false) {
+      clearTimeout(state.openTimerId);
+      clearTimeout(state.restartTimerId);
+      state.phase = nextPhase;
+
+      screenPlay.classList.remove('active');
+      screenOpen.classList.remove('active');
+      screenFinal.classList.remove('active');
+
+      if (nextPhase === 'start') {
+        if (pickNewHero) {
+          pickRandomHero();
+          setKidMode(false, false); // новый раунд начинается во взрослом режиме
+        }
+        // Финал гаснет 0,25 с: нового героя подставляем после этого, иначе он мелькает на уходящем экране
+        const prepareDelay = pickNewHero ? 350 : 0;
+        // Сразу на старте раунда подставляем картинку нового героя в скрытые экраны box-5 и box-6,
+        // чтобы пока человек тапает по коробке, браузер уже полностью отрендерил нового персонажа
+        clearTimeout(state.prepareTimerId);
+        state.prepareTimerId = setTimeout(() => {
+          prepareSelectedHeroDOM();
+          renderSilhouettesGrid(silhouettesGridFinal, state.selectedHeroIndex);
+        }, prepareDelay);
+
+        state.charge = 0;
+        state.peakCharge = 0;
+        state.launchTime = performance.now();
+        state.lastFrameTime = performance.now();
+
+        screenPlay.classList.add('active');
+        chargeBarTrack.classList.remove('visible');
+        playHeading.textContent = 'Кто ты из Йокими?';
+        playSubheading.classList.remove('hidden');
+        tapHandPrompt.classList.remove('hidden');
+
+        boxYellowGlow.style.opacity = '0';
+        boxVisualContainer.style.transform = '';
+        boxVisualContainer.classList.add('sway-loop');
+
+        renderSilhouettesGrid(silhouettesGridPlay, -1);
+
+        cancelAnimationFrame(state.rafId);
+        state.rafId = requestAnimationFrame(gameLoop);
+
+      } else if (nextPhase === 'tapping') {
+        // launchTime не сбрасываем: коробка откроется сама через autoOpenSeconds от запуска, даже если тапать в конце
+        screenPlay.classList.add('active');
+
+        chargeBarTrack.classList.add('visible');
+        playHeading.textContent = 'Тапай!';
+        playSubheading.classList.add('hidden');
+        tapHandPrompt.classList.add('hidden');
+        boxVisualContainer.classList.remove('sway-loop');
+
+      } else if (nextPhase === 'open') {
+        cancelAnimationFrame(state.rafId);
+        screenOpen.classList.add('active');
+
+        openHeroContainer.classList.remove('hero-jump-anim', 'hero-jump-with-sway');
+        void openHeroContainer.offsetWidth;
+        openHeroContainer.classList.add(
+          CONFIG.enableOpenScreenHeroSway ? 'hero-jump-with-sway' : 'hero-jump-anim'
+        );
+
+        // Запускаем взрывной разлёт 36 слоёв конфетти из коробки
+        triggerConfetti36Burst();
+
+        const openVideo = document.getElementById('box-open-video');
+        if (openVideo.classList.contains('loaded')) {
+          openVideo.currentTime = 0;
+          openVideo.play().catch(() => {});
+        }
+
+        state.openTimerId = setTimeout(() => {
+          setPhase('final');
+        }, CONFIG.openScreenDurationMs);
+
+      } else if (nextPhase === 'final') {
+        screenFinal.classList.toggle('kid', state.kidMode);
+        screenFinal.classList.add('active');
+
+        if (CONFIG.autoRestartFinalSeconds > 0) {
+          state.restartTimerId = setTimeout(() => {
+            setPhase('start', true);
+          }, CONFIG.autoRestartFinalSeconds * 1000);
+        }
+      }
+    }
+
+    /**
+     * Детский режим: коробка и силуэты меняются местами с анимацией «вжух».
+     * Анимируем по схеме FLIP: запоминаем, где блоки были, меняем раскладку, пускаем их от старого места к новому.
+     */
+    const kidModeBtn = document.getElementById('kid-mode-btn');
+    const boxStageZone = screenPlay.querySelector('.box-stage-zone');
+    const playSilhouettesZone = screenPlay.querySelector('.bottom-silhouettes-zone');
+
+    function setKidMode(on, animate = true) {
+      const blocks = [boxStageZone, playSilhouettesZone];
+      const stageScale = stageEl.getBoundingClientRect().height / 3840;
+      const before = blocks.map((el) => el.getBoundingClientRect().top);
+
+      state.kidMode = on;
+      screenPlay.classList.toggle('kid', on);
+      if (!animate) return;
+
+      blocks.forEach((el, i) => {
+        const dy = (before[i] - el.getBoundingClientRect().top) / stageScale;
+        if (Math.abs(dy) < 1) return;
+        el.animate(
+          [
+            { transform: `translateY(${dy}px) scale(1)` },
+            { transform: `translateY(${dy * 0.5}px) scale(0.92)`, offset: 0.45 },
+            { transform: 'translateY(0) scale(1)' }
+          ],
+          { duration: 700, easing: 'cubic-bezier(0.34, 1.3, 0.64, 1)' }
+        );
+      });
+    }
+
+    kidModeBtn.addEventListener('pointerdown', (e) => {
+      e.stopPropagation();
+      if (state.phase !== 'start' && state.phase !== 'tapping') return;
+      setKidMode(!state.kidMode);
+    });
+
+    boxTapArea.addEventListener('pointerdown', handleBoxTap);
+
+    // Тап по крупному герою на финальном экране перезапускает игру
+    finalHeroLarge.addEventListener('pointerdown', () => {
+      if (state.phase === 'final' && CONFIG.allowRestartOnFinal) {
+        setPhase('start', true);
+      }
+    });
+
+    window.addEventListener('resize', applyStrict2160x3840Scale);
+
+    // По ТТ White Box: без контекстного меню по долгому нажатию
+    window.addEventListener('contextmenu', (e) => e.preventDefault());
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyStrict2160x3840Scale();
+      preloadAllImages();
+      initStaticAssets();
+      pickRandomHero();
+      setPhase('start', false);
+    });
+  </script>
+</body>
+</html>
